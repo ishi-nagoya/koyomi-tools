@@ -1,0 +1,8 @@
+{
+  "name": "koyomi-tools",
+  "private": true,
+  "description": "日本の暦と暮らしの日付計算ツール集",
+  "scripts": {
+    "test": "node --test tests/*.test.js"
+  }
+}

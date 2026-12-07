@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>六曜カレンダー（大安・友引・仏滅）と吉日一覧｜こよみ計算ツール</title>
+  <meta name="description" content="大安・友引・仏滅などの六曜と旧暦の日付を月ごとのカレンダーで表示。大安や友引、天赦日・一粒万倍日の日を期間を決めて一覧にできるので、結婚式や引っ越しの日取り選びに使えます。1901年〜2099年に対応。">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="site-header__logo" href="../index.html">こよみ計算ツール</a>
+    </div>
+  </header>
+
+  <main class="main">
+    <p class="breadcrumb"><a href="../index.html">トップ</a> ＞ 六曜カレンダー</p>
+    <h1 class="page-title">六曜カレンダー</h1>
+    <p class="lead">大安・友引・仏滅などの六曜と、旧暦の日付を月ごとに表示します。結婚式や入籍、引っ越しの日取りを決めるときは、下の「吉日を一覧で探す」で候補日をまとめて確認できます。</p>
+
+    <section class="card">
+      <div class="cal-nav">
+        <button class="button button--ghost" type="button" id="prev" aria-label="前の月">＜ 前月</button>
+        <h2 class="cal-nav__title" id="cal-title"></h2>
+        <button class="button button--ghost" type="button" id="next" aria-label="次の月">翌月 ＞</button>
+      </div>
+      <table class="cal">
+        <thead>
+          <tr>
+            <th class="is-sun">日</th><th>月</th><th>火</th><th>水</th><th>木</th><th>金</th><th class="is-sat">土</th>
+          </tr>
+        </thead>
+        <tbody id="cal-body"></tbody>
+      </table>
+      <p class="note">各日の下段は旧暦の日付です（「11月」などは旧暦の月の初日）。大安は赤字で表示しています。<span class="rk-mark rk-mark--tensha">天赦</span>は天赦日、<span class="rk-mark">万倍</span>は一粒万倍日です。</p>
+      <p class="rk-warn" id="cal-warn" hidden></p>
+    </section>
+
+    <section class="card">
+      <h2 class="card__title">吉日を一覧で探す</h2>
+      <form id="form-search">
+        <div class="form-row">
+          <label for="s-start">開始月</label>
+          <input class="input rk-month" id="s-start" type="month" min="1901-01" max="2099-12" required>
+          <label for="s-len">期間</label>
+          <select class="select" id="s-len">
+            <option value="1">1か月</option>
+            <option value="3" selected>3か月</option>
+            <option value="6">6か月</option>
+            <option value="12">12か月</option>
+          </select>
+        </div>
+        <fieldset class="rk-field">
+          <legend class="rk-legend">六曜</legend>
+          <label class="rk-check"><input type="checkbox" name="rokuyo" value="大安" checked> 大安</label>
+          <label class="rk-check"><input type="checkbox" name="rokuyo" value="友引"> 友引</label>
+          <label class="rk-check"><input type="checkbox" name="rokuyo" value="先勝"> 先勝</label>
+          <label class="rk-check"><input type="checkbox" name="rokuyo" value="先負"> 先負</label>
+          <label class="rk-check"><input type="checkbox" name="rokuyo" value="赤口"> 赤口</label>
+          <label class="rk-check"><input type="checkbox" name="rokuyo" value="仏滅"> 仏滅</label>
+        </fieldset>
+        <fieldset class="rk-field">
+          <legend class="rk-legend">しぼり込み</legend>
+          <label class="rk-check"><input type="checkbox" id="s-weekend"> 土曜・日曜だけ</label>
+          <label class="rk-check"><input type="checkbox" id="s-rekichu"> 天赦日か一粒万倍日の日だけ</label>
+        </fieldset>
+        <button class="button" type="submit">一覧を表示</button>
+      </form>
+      <div id="search-result" aria-live="polite"></div>
+    </section>
+
+    <section class="card">
+      <h2 class="card__title">日付を指定して調べる</h2>
+      <form class="form-row" id="form-date">
+        <label for="date">日付</label>
+        <input class="input" id="date" type="date" min="1901-01-01" max="2099-12-31" required>
+        <button class="button" type="submit">調べる</button>
+      </form>
+      <div class="result" id="result" aria-live="polite"></div>
+    </section>
+
+    <h2 class="section-title">六曜の意味</h2>
+    <div class="table-wrap">
+      <table class="table">
+        <thead>
+          <tr><th>六曜</th><th>読み方</th><th>意味</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>先勝</td><td>せんしょう・さきがち</td><td>午前は吉、午後は凶。急ぐことは吉とされる。</td></tr>
+          <tr><td>友引</td><td>ともびき</td><td>朝夕は吉、昼は凶。慶事には良いとされ結婚式にも選ばれるが、葬儀は避けることが多い。</td></tr>
+          <tr><td>先負</td><td>せんぶ・さきまけ</td><td>午前は凶、午後は吉。急ぐことは避ける。</td></tr>
+          <tr><td>仏滅</td><td>ぶつめつ</td><td>一日中凶とされ、祝い事は避けることが多い。</td></tr>
+          <tr><td>大安</td><td>たいあん</td><td>一日中吉。結婚式や入籍、引っ越し、契約に選ばれやすい。</td></tr>
+          <tr><td>赤口</td><td>しゃっこう・しゃっく</td><td>正午ごろだけ吉、それ以外は凶とされる。</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 class="section-title">天赦日と一粒万倍日</h2>
+    <p class="text"><strong>天赦日（てんしゃび）</strong>は、季節ごとに決まった干支の日で、暦の上で最上の吉日とされます。立春から立夏の前日までは戊寅（つちのえとら）、立夏から立秋の前日までは甲午（きのえうま）、立秋から立冬の前日までは戊申（つちのえさる）、立冬から立春の前日までは甲子（きのえね）の日です。年に5〜6回しかありません。</p>
+    <p class="text"><strong>一粒万倍日（いちりゅうまんばいび）</strong>は、「一粒の籾が万倍に実る」という意味で、始めごとに良いとされる日です。二十四節気の「節」で区切った月ごとに、決まった十二支の日がこれにあたり、月に4〜7回あります。借金など「増えると困ること」は避けるとされます。</p>
+    <p class="text">どちらも二十四節気と日の干支だけで決まるため、このページでは天文計算で正確に求めています。不成就日などのように、資料によって決め方が分かれる暦注は載せていません。</p>
+
+    <h2 class="section-title">六曜の決まり方</h2>
+    <p class="text">六曜は旧暦の日付で決まります。旧暦の「月＋日」を6で割った余りが0なら大安、1なら赤口、2なら先勝、3なら友引、4なら先負、5なら仏滅です。そのため、旧暦の月が変わる日（毎月の新月の日）に順番が飛びます。</p>
+    <p class="text">このカレンダーの旧暦は、新月と二十四節気の中気を天文計算で求め、日本時間で決めています。日本と中国では時差が1時間あるため、新月が日本時間の0時台になる月は、中国の旧暦（春節など）と1日ずれます。たとえば2027年の旧正月は、中国では2月6日、日本では2月7日です。対象は1901年から2099年までです。</p>
+    <p class="note">2033年秋から2034年春は、旧暦の決め方の規則だけでは閏月が決まりません（旧暦2033年問題）。ここでは一般的に使われている「閏11月」にしています。また、2031年以降で新月が日本時間の0時の前後3分以内になる月は、地球の自転速度の将来予測によって旧暦の月の始まりが1日ずれる可能性があるため、カレンダーに注意書きを出しています。</p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <p>こよみ計算ツール</p>
+    </div>
+  </footer>
+
+  <script src="../assets/js/jdn.js"></script>
+  <script src="../assets/js/kyureki.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      var jdn = Koyomi.jdn;
+      var kyureki = Koyomi.kyureki;
+      var today = jdn.todayJst();
+      var view = { y: today.y, m: today.m };
+
+      function pad(n) { return String(n).padStart(2, '0'); }
+      function ymText(y, m) { return y + '-' + pad(m); }
+      function inRangeYm(y, m) { return y >= kyureki.MIN_YEAR && y <= kyureki.MAX_YEAR && m >= 1 && m <= 12; }
+
+      // ?ym=2027-01 で月を指定できる
+      var match = /[?&]ym=(\d{4})-(\d{1,2})(?:&|$)/.exec(location.search);
+      if (match) {
+        var qy = parseInt(match[1], 10), qm = parseInt(match[2], 10);
+        if (inRangeYm(qy, qm)) view = { y: qy, m: qm };
+      }
+
+      function marksHtml(list) {
+        if (!list || !list.length) return '';
+        return list.map(function (name) {
+          return name === '天赦日'
+            ? '<span class="rk-mark rk-mark--tensha">天赦</span>'
+            : '<span class="rk-mark">万倍</span>';
+        }).join('');
+      }
+
+      function updateUrl() {
+        try {
+          var url = location.pathname + '?ym=' + ymText(view.y, view.m) + location.hash;
+          history.replaceState(null, '', url);
+        } catch (e) { /* file:// などで使えない場合は何もしない */ }
+      }
+
+      function render() {
+        document.getElementById('cal-title').textContent = view.y + '年' + view.m + '月';
+        var first = jdn.toJdn(view.y, view.m, 1);
+        var offset = jdn.weekday(first);
+        var days = jdn.daysInMonth(view.y, view.m);
+        var html = '';
+        var cell = 0;
+        var uncertain = false;
+        html += '<tr>';
+        for (var i = 0; i < offset; i++, cell++) html += '<td class="is-empty"></td>';
+        for (var d = 1; d <= days; d++, cell++) {
+          if (cell > 0 && cell % 7 === 0) html += '</tr><tr>';
+          var wd = cell % 7;
+          var k = kyureki.fromDate(view.y, view.m, d);
+          var r = kyureki.rokuyo(view.y, view.m, d);
+          if (kyureki.isUncertain(view.y, view.m, d)) uncertain = true;
+          var cls = [];
+          if (wd === 0) cls.push('is-sun');
+          if (wd === 6) cls.push('is-sat');
+          if (view.y === today.y && view.m === today.m && d === today.d) cls.push('is-today');
+          html += '<td class="' + cls.join(' ') + '">' +
+            '<span class="cal__day">' + d + '</span>' +
+            '<span class="cal__rokuyo' + (r === '大安' ? ' is-taian' : '') + '">' + (r || '') + '</span>' +
+            '<span class="cal__kyu">' + (k ? (k.day === 1 ? (k.leap ? '閏' : '') + k.month + '月' : k.day) : '') + '</span>' +
+            marksHtml(kyureki.rekichu(view.y, view.m, d)) +
+            '</td>';
+        }
+        while (cell % 7 !== 0) { html += '<td class="is-empty"></td>'; cell++; }
+        html += '</tr>';
+        document.getElementById('cal-body').innerHTML = html;
+        document.getElementById('prev').disabled = view.y === kyureki.MIN_YEAR && view.m === 1;
+        document.getElementById('next').disabled = view.y === kyureki.MAX_YEAR && view.m === 12;
+        var warn = document.getElementById('cal-warn');
+        warn.hidden = !uncertain;
+        warn.textContent = uncertain
+          ? 'この月には、新月が日本時間の0時のごく近くになる旧暦の月があります。将来の地球の自転速度の予測しだいで、旧暦の日付と六曜が1日ずれる可能性があります。'
+          : '';
+      }
+
+      function show(y, m) {
+        view = { y: y, m: m };
+        render();
+        updateUrl();
+      }
+
+      function move(diff) {
+        var m = view.m + diff;
+        var y = view.y;
+        if (m < 1) { m = 12; y--; }
+        if (m > 12) { m = 1; y++; }
+        if (!inRangeYm(y, m)) return;
+        show(y, m);
+      }
+
+      document.getElementById('prev').addEventListener('click', function () { move(-1); });
+      document.getElementById('next').addEventListener('click', function () { move(1); });
+
+      // 吉日を一覧で探す
+      var startInput = document.getElementById('s-start');
+      startInput.value = ymText(view.y, view.m);
+      document.getElementById('form-search').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var out = document.getElementById('search-result');
+        var p = /^(\d{4})-(\d{1,2})$/.exec(startInput.value);
+        if (!p || !inRangeYm(parseInt(p[1], 10), parseInt(p[2], 10))) {
+          out.innerHTML = '<p class="note">開始月は1901年1月〜2099年12月の範囲で指定してください。</p>';
+          return;
+        }
+        var y = parseInt(p[1], 10), m = parseInt(p[2], 10);
+        var len = parseInt(document.getElementById('s-len').value, 10);
+        var wanted = Array.prototype.filter.call(document.querySelectorAll('input[name="rokuyo"]'), function (c) { return c.checked; })
+          .map(function (c) { return c.value; });
+        var weekendOnly = document.getElementById('s-weekend').checked;
+        var rekichuOnly = document.getElementById('s-rekichu').checked;
+        if (!wanted.length) {
+          out.innerHTML = '<p class="note">六曜を1つ以上選んでください。</p>';
+          return;
+        }
+
+        var from = jdn.toJdn(y, m, 1);
+        var em = m + len - 1, ey = y + Math.floor((em - 1) / 12);
+        em = (em - 1) % 12 + 1;
+        if (ey > kyureki.MAX_YEAR) { ey = kyureki.MAX_YEAR; em = 12; }
+        var to = jdn.toJdn(ey, em, jdn.daysInMonth(ey, em));
+
+        var rows = [];
+        var anyUncertain = false;
+        for (var j = from; j <= to; j++) {
+          var q = jdn.fromJdn(j);
+          var wd = jdn.weekday(j);
+          if (weekendOnly && wd !== 0 && wd !== 6) continue;
+          var r = kyureki.rokuyo(q.y, q.m, q.d);
+          if (wanted.indexOf(r) < 0) continue;
+          var rk = kyureki.rekichu(q.y, q.m, q.d);
+          if (rekichuOnly && !rk.length) continue;
+          var unc = kyureki.isUncertain(q.y, q.m, q.d);
+          if (unc) anyUncertain = true;
+          rows.push('<tr' + (rk.indexOf('天赦日') >= 0 ? ' class="is-current"' : '') + '>' +
+            '<td>' + q.y + '年' + q.m + '月' + q.d + '日' + (unc ? '<span class="rk-unc">※</span>' : '') + '</td>' +
+            '<td class="' + (wd === 0 ? 'rk-sun' : wd === 6 ? 'rk-sat' : '') + '">' + jdn.WEEKDAYS[wd] + '</td>' +
+            '<td>' + r + '</td>' +
+            '<td>' + (rk.length ? rk.join('・') : '') + '</td>' +
+            '</tr>');
+        }
+
+        var title = y + '年' + m + '月〜' + ey + '年' + em + '月';
+        if (!rows.length) {
+          out.innerHTML = '<p class="rk-count">' + title + '：条件に合う日はありませんでした。期間を延ばすか、条件をゆるめてください。</p>';
+          return;
+        }
+        out.innerHTML = '<p class="rk-count">' + title + '：' + rows.length + '日</p>' +
+          '<div class="table-wrap"><table class="table rk-list">' +
+          '<thead><tr><th>日付</th><th>曜日</th><th>六曜</th><th>暦注</th></tr></thead>' +
+          '<tbody>' + rows.join('') + '</tbody></table></div>' +
+          '<p class="note">天赦日の行は色をつけています。祝日は表示していません。式場や役所の休みは別にご確認ください。' +
+          (anyUncertain ? '※の日は、旧暦の月の境目の計算が微妙で、六曜が1日ずれる可能性があります。' : '') + '</p>';
+      });
+
+      // 日付を指定して調べる
+      var dateInput = document.getElementById('date');
+      dateInput.value = today.y + '-' + pad(today.m) + '-' + pad(today.d);
+      document.getElementById('form-date').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var p = dateInput.value.split('-').map(function (s) { return parseInt(s, 10); });
+        var out = document.getElementById('result');
+        var k = p.length === 3 ? kyureki.fromDate(p[0], p[1], p[2]) : null;
+        if (!k) {
+          out.innerHTML = '<p>1901年〜2099年の日付を入力してください。</p>';
+          return;
+        }
+        var wd = jdn.WEEKDAYS[jdn.weekday(jdn.toJdn(p[0], p[1], p[2]))];
+        var rk = kyureki.rekichu(p[0], p[1], p[2]);
+        out.innerHTML = '<p>' + p[0] + '年' + p[1] + '月' + p[2] + '日（' + wd + '）は <strong>' +
+          kyureki.rokuyo(p[0], p[1], p[2]) + '</strong></p>' +
+          (rk.length ? '<p>' + rk.join('・') + 'にあたります。</p>' : '') +
+          '<p class="note">旧暦：' + k.year + '年' + kyureki.label(k) + '　日の干支：' + kyureki.kanshi(p[0], p[1], p[2]) + '</p>' +
+          (kyureki.isUncertain(p[0], p[1], p[2]) ? '<p class="note">この日は旧暦の月の境目の計算が微妙で、六曜が1日ずれる可能性があります。</p>' : '');
+        show(p[0], p[1]);
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>

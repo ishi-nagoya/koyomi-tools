@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>和暦・西暦 変換（年月日対応）と早見表・年齢表｜こよみ計算ツール</title>
+  <meta name="description" content="西暦⇔和暦（令和・平成・昭和・大正・明治）を年でも年月日でも変換できます。平成31年と令和元年、昭和64年と平成元年など改元の年も日付で正確に判定。年齢・干支つきの早見表と、暗算での計算方法も載せています。">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="site-header__logo" href="../index.html">こよみ計算ツール</a>
+    </div>
+  </header>
+
+  <main class="main">
+    <p class="breadcrumb"><a href="../index.html">トップ</a> ＞ 和暦・西暦 変換</p>
+    <h1 class="page-title">和暦・西暦 変換</h1>
+    <p class="lead">西暦と和暦（令和・平成・昭和・大正・明治）を相互に変換します。年だけでも、年月日でも変換できます。改元があった年は、どの日から元号が変わるかも表示します。</p>
+    <p class="wareki-today" id="today"></p>
+
+    <section class="card">
+      <h2 class="card__title">西暦 → 和暦</h2>
+      <form class="form-row" id="form-seireki" novalidate>
+        <label for="seireki-year">西暦</label>
+        <input class="input input--year" id="seireki-year" type="text" inputmode="numeric" autocomplete="off" maxlength="6">
+        <label for="seireki-year">年</label>
+        <select class="select" id="seireki-month" aria-label="月（省略可）"></select>
+        <label for="seireki-month">月</label>
+        <select class="select" id="seireki-day" aria-label="日（省略可）"></select>
+        <label for="seireki-day">日</label>
+        <button class="button" type="submit">変換する</button>
+      </form>
+      <p class="note">月・日は省略できます（省略すると年単位で変換します）。</p>
+      <div class="result wareki-result" id="result-seireki" aria-live="polite"></div>
+    </section>
+
+    <section class="card">
+      <h2 class="card__title">和暦 → 西暦</h2>
+      <form class="form-row" id="form-wareki" novalidate>
+        <select class="select" id="wareki-era" aria-label="元号"></select>
+        <input class="input input--num" id="wareki-year" type="text" inputmode="numeric" autocomplete="off" maxlength="4" aria-label="年">
+        <label for="wareki-year">年</label>
+        <select class="select" id="wareki-month" aria-label="月（省略可）"></select>
+        <label for="wareki-month">月</label>
+        <select class="select" id="wareki-day" aria-label="日（省略可）"></select>
+        <label for="wareki-day">日</label>
+        <button class="button" type="submit">変換する</button>
+      </form>
+      <p class="note" id="era-hint"></p>
+      <div class="result wareki-result" id="result-wareki" aria-live="polite"></div>
+    </section>
+
+    <h2 class="section-title" id="hayami-title">和暦・西暦 早見表（年齢・干支つき）</h2>
+    <p class="text">年齢は、その年に生まれた人が今年の誕生日を迎えたあとの満年齢です。誕生日前なら1つ引いてください。</p>
+    <div class="table-wrap">
+      <table class="table">
+        <thead>
+          <tr><th>西暦</th><th>和暦</th><th>年齢</th><th>干支</th></tr>
+        </thead>
+        <tbody id="hayami"></tbody>
+      </table>
+    </div>
+
+    <h2 class="section-title">改元の日付と、西暦への換算</h2>
+    <div class="table-wrap">
+      <table class="table">
+        <thead>
+          <tr><th>元号</th><th>始まった日</th><th>最後の年</th><th>西暦にするには</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>令和</td><td>2019年5月1日</td><td>―</td><td>令和の年＋2018</td></tr>
+          <tr><td>平成</td><td>1989年1月8日</td><td>平成31年（2019年4月30日まで）</td><td>平成の年＋1988</td></tr>
+          <tr><td>昭和</td><td>1926年12月25日</td><td>昭和64年（1989年1月7日まで）</td><td>昭和の年＋1925</td></tr>
+          <tr><td>大正</td><td>1912年7月30日</td><td>大正15年（1926年12月24日まで）</td><td>大正の年＋1911</td></tr>
+          <tr><td>明治</td><td>1868年10月23日</td><td>明治45年（1912年7月29日まで）</td><td>明治の年＋1867</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">明治5年（1872年）までは旧暦を使っていたため、明治の始まりの日付は新暦に換算したものです。このページの年月日の変換は、新暦になった1873年（明治6年）1月1日以降に対応しています。</p>
+
+    <h2 class="section-title">よくある疑問</h2>
+    <h3 class="wareki-faq__q">和暦と西暦を暗算で変換するには？</h3>
+    <p class="text">上の表の数を足し引きします。たとえば昭和50年は 50＋1925＝1975年、平成12年は 12＋1988＝2000年です。逆に西暦から和暦にするときは、2026年なら 2026−2018＝令和8年のように引き算します。</p>
+
+    <h3 class="wareki-faq__q">2019年は平成31年？ 令和元年？</h3>
+    <p class="text">2019年4月30日までが平成31年、5月1日からが令和元年です。日付がある書類では、その日付の元号で書きます。1989年も同じで、1月7日までが昭和64年、1月8日からが平成元年です（昭和64年はわずか7日間）。</p>
+
+    <h3 class="wareki-faq__q">「令和元年」と「令和1年」はどちらが正しい？</h3>
+    <p class="text">どちらも同じ年（2019年）です。公的な書類では「元年」と書くのが一般的ですが、入力欄の都合などで「1年」と書いても意味は通じます。</p>
+
+    <h3 class="wareki-faq__q">干支はいつ切り替わる？</h3>
+    <p class="text">この表では1月1日で切り替えています。占いや暦の世界では、立春（2月4日ごろ）で切り替える数え方もあります。</p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <p>こよみ計算ツール</p>
+    </div>
+  </footer>
+
+  <script src="../assets/js/jdn.js"></script>
+  <script src="../assets/js/wareki.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      var jdn = Koyomi.jdn;
+      var wareki = Koyomi.wareki;
+      var today = jdn.todayJst();
+      var todayJ = jdn.toJdn(today.y, today.m, today.d);
+
+      function md(p) { return p.m + '月' + p.d + '日'; }
+      function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+      function wd(y, m, d) { return jdn.WEEKDAYS[jdn.weekday(jdn.toJdn(y, m, d))]; }
+      function ymd(y, m, d) { return y + '年' + m + '月' + d + '日'; }
+
+      // 満年齢（その日に生まれた人の、今日時点の年齢）
+      function ageOn(y, m, d) {
+        if (jdn.toJdn(y, m, d) > todayJ) return null;
+        var a = today.y - y;
+        if (today.m < m || (today.m === m && today.d < d)) a--;
+        return a;
+      }
+
+      // コピーボタン（file:// でも動くよう execCommand の予備つき）
+      function copyButton(text) {
+        return '<button class="button button--ghost wareki-copy" type="button" data-copy="' + esc(text) + '">コピー</button>';
+      }
+      function fallbackCopy(text) {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.top = '-1000px';
+        document.body.appendChild(ta);
+        ta.select();
+        var ok = false;
+        try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+        document.body.removeChild(ta);
+        return ok;
+      }
+      document.addEventListener('click', function (e) {
+        var btn = e.target.closest ? e.target.closest('.wareki-copy') : null;
+        if (!btn) return;
+        var text = btn.getAttribute('data-copy');
+        function done(ok) {
+          btn.textContent = ok ? 'コピーしました' : 'コピーできませんでした';
+          setTimeout(function () { btn.textContent = 'コピー'; }, 1500);
+        }
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(fallbackCopy(text)); });
+        } else {
+          done(fallbackCopy(text));
+        }
+      });
+
+      function fillSelect(sel, max) {
+        var opt = document.createElement('option');
+        opt.value = '';
+        opt.textContent = '―';
+        sel.appendChild(opt);
+        for (var i = 1; i <= max; i++) {
+          opt = document.createElement('option');
+          opt.value = i;
+          opt.textContent = i;
+          sel.appendChild(opt);
+        }
+      }
+      // 月と日の片方だけ選ばれたら、日付として足りないことを伝える
+      function readMd(mSel, dSel) {
+        var m = mSel.value ? parseInt(mSel.value, 10) : null;
+        var d = dSel.value ? parseInt(dSel.value, 10) : null;
+        if (m === null && d === null) return { none: true };
+        if (m === null || d === null) return { partial: true };
+        return { m: m, d: d };
+      }
+
+      // 今日の和暦
+      var tw = wareki.fromDate(today.y, today.m, today.d);
+      document.getElementById('today').innerHTML = '今日は ' + ymd(today.y, today.m, today.d) + '（' + wd(today.y, today.m, today.d) + '）＝ <strong>' + esc(tw.label) + '</strong>';
+
+      // 西暦 → 和暦
+      var seirekiInput = document.getElementById('seireki-year');
+      var sMonth = document.getElementById('seireki-month');
+      var sDay = document.getElementById('seireki-day');
+      fillSelect(sMonth, 12);
+      fillSelect(sDay, 31);
+      seirekiInput.value = today.y;
+
+      function yearResultHtml(y, list) {
+        var text = list.map(function (r) { return r.label; }).join('・');
+        var e = wareki.eto(y);
+        var html = '<p>西暦' + y + '年は <strong>' + esc(text) + '</strong>' + copyButton(text) + '</p>';
+        if (list.length > 1) {
+          html += '<p class="note">' + list.map(function (r) {
+            return esc(r.label) + '：' + md(r.from) + '〜' + md(r.to);
+          }).join('／') + '</p>';
+        }
+        html += '<p class="note">干支：' + e.shi + '（' + e.kanshi + '）';
+        if (y < today.y && today.y - y <= 120) html +='／この年生まれの人は、今年の誕生日を迎えると' + (today.y - y) + '歳';
+        html += '</p>';
+        return html;
+      }
+
+      document.getElementById('form-seireki').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var out = document.getElementById('result-seireki');
+        var y = wareki.parseNumber(seirekiInput.value);
+        var list = wareki.fromYear(y);
+        if (!list.length) {
+          out.innerHTML = '<p>西暦は1868年（明治元年）以降の年を、半角か全角の数字で入力してください。</p>';
+          return;
+        }
+        var p = readMd(sMonth, sDay);
+        if (p.partial) {
+          out.innerHTML = '<p>月と日は両方選ぶか、両方「―」にしてください。</p>';
+          return;
+        }
+        if (p.none) {
+          out.innerHTML = yearResultHtml(y, list);
+          return;
+        }
+        if (!jdn.isValidDate(y, p.m, p.d)) {
+          out.innerHTML = '<p>' + ymd(y, p.m, p.d) + 'という日付はありません。</p>';
+          return;
+        }
+        var r = wareki.fromDate(y, p.m, p.d);
+        if (!r) {
+          out.innerHTML = '<p class="note">1872年以前は旧暦が使われていたため、年月日の変換は1873年1月1日以降に対応しています。年だけの変換結果を表示します。</p>' + yearResultHtml(y, list);
+          return;
+        }
+        var html = '<p>' + ymd(y, p.m, p.d) + '（' + wd(y, p.m, p.d) + '）は <strong>' + esc(r.label) + '</strong>' + copyButton(r.label) + '</p>';
+        if (list.length > 1) {
+          html += '<p class="note">' + y + '年は改元の年です。' + list.map(function (x) {
+            return esc(x.label) + '：' + md(x.from) + '〜' + md(x.to);
+          }).join('／') + '</p>';
+        }
+        var a = ageOn(y, p.m, p.d);
+        if (a !== null) html += '<p class="note">この日に生まれた人は、今日の時点で満' + a + '歳です。</p>';
+        out.innerHTML = html;
+      });
+
+      // 和暦 → 西暦
+      var eraSelect = document.getElementById('wareki-era');
+      var warekiInput = document.getElementById('wareki-year');
+      var wMonth = document.getElementById('wareki-month');
+      var wDay = document.getElementById('wareki-day');
+      wareki.ERAS.forEach(function (era) {
+        var opt = document.createElement('option');
+        opt.value = era.name;
+        opt.textContent = era.name;
+        eraSelect.appendChild(opt);
+      });
+      eraSelect.value = '昭和';
+      fillSelect(wMonth, 12);
+      fillSelect(wDay, 31);
+
+      function updateEraHint() {
+        var era = eraSelect.value;
+        var r = wareki.toSeireki(era, 1);
+        var range = isFinite(r.lastYear)
+          ? era + 'は元年〜' + r.lastYear + '年（' + r.year + '〜' + (r.year + r.lastYear - 1) + '年）'
+          : era + 'は' + r.year + '年から';
+        document.getElementById('era-hint').textContent = range + '。元年は「1」か「元」と入力してください。月・日は省略できます。';
+      }
+      eraSelect.addEventListener('change', updateEraHint);
+      updateEraHint();
+
+      document.getElementById('form-wareki').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var era = eraSelect.value;
+        updateEraHint();
+        var n = wareki.parseNumber(warekiInput.value);
+        var out = document.getElementById('result-wareki');
+        var r = wareki.toSeireki(era, n);
+        if (!r) {
+          out.innerHTML = '<p>年を数字で入力してください（元年は「1」か「元」）。</p>';
+          return;
+        }
+        var p = readMd(wMonth, wDay);
+        if (p.partial) {
+          out.innerHTML = '<p>月と日は両方選ぶか、両方「―」にしてください。</p>';
+          return;
+        }
+        var label = era + wareki.yearLabel(n) + '年';
+
+        // 年だけ
+        if (p.none) {
+          if (!r.valid) {
+            var actualYear = wareki.fromYear(r.year).map(function (x) { return x.label; }).join('・');
+            out.innerHTML = '<p>' + esc(label) + 'はありません（' + esc(era) + 'は' + r.lastYear + '年まで）。</p>' +
+              '<p class="note">そのまま数えると西暦' + r.year + '年（' + esc(actualYear) + '）にあたります。</p>';
+            return;
+          }
+          var text = '西暦' + r.year + '年';
+          var html = '<p>' + esc(label) + 'は <strong>' + text + '</strong>' + copyButton(r.year + '年') + '</p>';
+          if (r.from.m !== 1 || r.from.d !== 1 || r.to.m !== 12 || r.to.d !== 31) {
+            html += '<p class="note">' + esc(label) + 'の期間：' + r.year + '年' + md(r.from) + '〜' + md(r.to) + '</p>';
+          }
+          out.innerHTML = html;
+          return;
+        }
+
+        // 年月日
+        var dr = wareki.toDate(era, n, p.m, p.d);
+        if (!dr) {
+          out.innerHTML = '<p>' + esc(label) + p.m + '月' + p.d + '日という日付はありません。</p>';
+          return;
+        }
+        if (dr.beforeMin) {
+          out.innerHTML = '<p>' + esc(label) + 'は <strong>西暦' + r.year + '年</strong>' + copyButton(r.year + '年') + '</p>' +
+            '<p class="note">1872年（明治5年）以前は旧暦が使われていたため、月日の変換には対応していません。旧暦の月日は新暦とずれます。</p>';
+          return;
+        }
+        var s = ymd(dr.y, dr.m, dr.d);
+        var w = '（' + wd(dr.y, dr.m, dr.d) + '）';
+        if (!dr.valid) {
+          out.innerHTML = '<p>' + esc(label) + p.m + '月' + p.d + '日は、' + esc(era) + 'の期間ではありません。</p>' +
+            '<p>' + s + w + 'なら <strong>' + esc(dr.actual.label) + '</strong>' + copyButton(dr.actual.label) + '</p>' +
+            '<p class="note">' + esc(era) + 'の期間：' + eraPeriodText(era) + '</p>';
+          return;
+        }
+        var html2 = '<p>' + esc(dr.actual.label) + 'は <strong>' + s + '</strong>' + w + copyButton(s) + '</p>';
+        var a = ageOn(dr.y, dr.m, dr.d);
+        if (a !== null) html2 += '<p class="note">この日に生まれた人は、今日の時点で満' + a + '歳です。</p>';
+        out.innerHTML = html2;
+      });
+
+      function eraPeriodText(era) {
+        var i = wareki.ERAS.findIndex(function (x) { return x.name === era; });
+        var st = wareki.ERAS[i].start;
+        var text = ymd(st.y, st.m, st.d) + '〜';
+        if (i > 0) {
+          var nx = wareki.ERAS[i - 1].start;
+          var last = jdn.fromJdn(jdn.toJdn(nx.y, nx.m, nx.d) - 1);
+          text += ymd(last.y, last.m, last.d);
+        }
+        return text;
+      }
+
+      // 早見表
+      var rows = [];
+      for (var y = today.y + 1; y >= 1900; y--) {
+        var labels = wareki.fromYear(y).map(function (r) { return r.label; }).join('・');
+        var age = today.y - y;
+        var et = wareki.eto(y);
+        rows.push('<tr' + (y === today.y ? ' class="is-current"' : '') + '><td>' + y + '年</td><td>' + labels +
+          '</td><td>' + (age >= 0 ? age + '歳' : '―') + '</td><td class="wareki-eto">' + et.shi + '<span class="wareki-kanshi">（' + et.kanshi + '）</span></td></tr>');
+      }
+      document.getElementById('hayami').innerHTML = rows.join('');
+    })();
+  </script>
+</body>
+</html>
