@@ -628,3 +628,92 @@ a {
 .tool-list__item a {
   height: 100%;
 }
+
+/* サイト共通ページ・フッター */
+.footer-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 20px;
+  margin: 0 0 12px;
+  padding: 0;
+  list-style: none;
+}
+
+.footer-nav li {
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.footer-nav a,
+.site-footer p a {
+  font-size: 13px;
+}
+
+.info-table {
+  margin: 0;
+}
+
+.info-table dt {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--color-muted);
+}
+
+.info-table dd {
+  margin: 2px 0 14px;
+  font-size: 15px;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+.info-table dd:last-child {
+  margin-bottom: 0;
+}
+
+.policy-date {
+  margin: 32px 0 0;
+  font-size: 14px;
+  line-height: 1.8;
+  text-align: right;
+  color: var(--color-muted);
+}
+
+.contact-link {
+  margin: 16px 0 0;
+}
+
+.contact-link__button {
+  display: inline-block;
+  width: 100%;
+  max-width: 320px;
+  padding: 12px 20px;
+  border-radius: 6px;
+  background: var(--color-accent);
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+}
+
+.contact-link__button:hover {
+  opacity: 0.85;
+}
+
+@media (min-width: 768px) {
+  .info-table {
+    display: grid;
+    grid-template-columns: 140px 1fr;
+    gap: 14px 16px;
+  }
+
+  .info-table dd {
+    margin: 0;
+  }
+
+  .info-table dt {
+    font-size: 14px;
+    line-height: 1.8;
+  }
+}
