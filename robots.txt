@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://koyomi.lighthousemoon-lab.com/sitemap.xml
