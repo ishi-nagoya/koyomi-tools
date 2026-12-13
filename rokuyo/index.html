@@ -12,8 +12,16 @@
 <body>
   <header class="site-header">
     <div class="site-header__inner">
-      <a class="site-header__logo" href="../index.html">こよみ計算ツール</a>
+      <a class="site-header__logo" href="../index.html"><span class="site-header__lab">LIGHTHOUSEMOON Lab</span>こよみ計算ツール</a>
+      <a class="site-header__blog" href="https://lighthousemoon-lab.com/">実験の記録ブログ</a>
     </div>
+    <nav class="tool-nav" aria-label="ツール">
+      <ul class="tool-nav__list">
+        <li><a href="../wareki/index.html">和暦・西暦 変換</a></li>
+        <li><a href="../gakureki/index.html">入学・卒業年</a></li>
+        <li><a href="../rokuyo/index.html" aria-current="page">六曜カレンダー</a></li>
+      </ul>
+    </nav>
   </header>
 
   <main class="main">
@@ -110,12 +118,24 @@
     <p class="note">2033年秋から2034年春は、旧暦の決め方の規則だけでは閏月が決まりません（旧暦2033年問題）。ここでは一般的に使われている「閏11月」にしています。また、2031年以降で新月が日本時間の0時の前後3分以内になる月は、地球の自転速度の将来予測によって旧暦の月の始まりが1日ずれる可能性があるため、カレンダーに注意書きを出しています。</p>
   </main>
 
+  <aside class="lab-banner" aria-label="LIGHTHOUSEMOON Lab について">
+    <div class="lab-banner__inner">
+      <span class="lab-banner__icon"><img src="../assets/img/lighthouse-white.svg" width="300" height="300" alt=""></span>
+      <div class="lab-banner__body">
+        <p class="lab-banner__eyebrow">LIGHTHOUSEMOON Lab</p>
+        <p class="lab-banner__text">こよみ計算ツールは、LIGHTHOUSEMOON Lab の実験のひとつとして作られたサイトです。作った過程や数字は、記録ブログで公開しています。</p>
+      </div>
+      <a class="lab-banner__link" href="https://lighthousemoon-lab.com/">記録ブログを読む</a>
+    </div>
+  </aside>
+
   <footer class="site-footer">
     <div class="site-footer__inner">
       <ul class="footer-nav">
         <li><a href="../about/index.html">運営者情報</a></li>
         <li><a href="../privacy/index.html">プライバシーポリシー</a></li>
         <li><a href="../contact/index.html">お問い合わせ</a></li>
+        <li><a href="https://lighthousemoon-lab.com/">記録ブログ（LIGHTHOUSEMOON Lab）</a></li>
       </ul>
       <p>こよみ計算ツール　運営：<a href="https://lighthousemoon.jp/" target="_blank" rel="noopener">LIGHTHOUSEMOON</a></p>
     </div>

@@ -7,15 +7,20 @@
 }
 
 :root {
-  --color-text: #2b2b2b;
-  --color-muted: #6b6b6b;
-  --color-bg: #faf8f4;
+  --color-text: #22263a;
+  --color-muted: #5f6478;
+  --color-bg: #f2f3f5;
   --color-surface: #ffffff;
-  --color-line: #e3ded4;
+  --color-line: #dfe1e6;
   --color-accent: #b23a2e;
-  --color-accent-soft: #f6e7e4;
+  --color-accent-soft: #f8f7dc;
   --color-sun: #c0392b;
   --color-sat: #2f5fa8;
+  /* LIGHTHOUSEMOON（運営元 lighthousemoon.jp）と共通の色 */
+  --color-brand: #0c1531;
+  --color-brand-2: #1e367d;
+  --color-moon: #edec95;
+  --color-head: #eceef2;
   --font-base: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", Meiryo, sans-serif;
 }
 
@@ -31,34 +36,119 @@ h1, h2, h3, p, li, dt, dd, th, td, label, input, select, button, a, small, capti
 }
 
 a {
-  color: var(--color-accent);
+  color: var(--color-brand-2);
+  text-underline-offset: 0.2em;
 }
 
-/* ヘッダー */
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+/* ヘッダー（運営元 lighthousemoon.jp と同じ濃紺＋月の黄） */
 .site-header {
-  background: var(--color-surface);
-  border-bottom: 1px solid var(--color-line);
+  background: var(--color-brand);
 }
 
 .site-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
   max-width: 960px;
   margin-inline: auto;
-  padding: 14px 16px;
+  padding: 14px 16px 6px;
 }
 
 .site-header__logo {
-  font-size: 18px;
+  display: block;
+  font-size: 19px;
   font-weight: 700;
-  color: var(--color-text);
+  line-height: 1.3;
+  color: #ffffff;
   text-decoration: none;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.06em;
+}
+
+/* 屋号：細い字・広い字間・月の丸（本サイトのロゴの雰囲気） */
+.site-header__lab {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 2px;
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: 0.18em;
+  color: #d5d9e6;
+}
+
+.site-header__lab::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-moon);
+  flex-shrink: 0;
+}
+
+.site-header__blog {
+  flex-shrink: 0;
+  padding: 6px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  font-size: 13px;
+  line-height: 1.4;
+  color: #ffffff;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.site-header__blog:hover {
+  border-color: var(--color-moon);
+  background: var(--color-moon);
+  color: var(--color-brand);
+}
+
+/* ツール切り替え（スマホでは横スクロール） */
+.tool-nav {
+  max-width: 960px;
+  margin-inline: auto;
+  overflow-x: auto;
+}
+
+.tool-nav__list {
+  display: flex;
+  gap: 4px;
+  margin: 0;
+  padding: 0 6px;
+  list-style: none;
+}
+
+.tool-nav__list a {
+  display: block;
+  padding: 10px 10px 9px;
+  border-bottom: 3px solid transparent;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: #b8bed0;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.tool-nav__list a:hover {
+  color: #ffffff;
+}
+
+.tool-nav__list a[aria-current="page"] {
+  border-bottom-color: var(--color-moon);
+  color: #ffffff;
 }
 
 /* 本文 */
 .main {
   max-width: 960px;
   margin-inline: auto;
-  padding: 24px 16px 48px;
+  padding: 20px 16px 56px;
 }
 
 .breadcrumb {
@@ -78,18 +168,19 @@ a {
 }
 
 .lead {
+  max-width: 46em;
   margin: 0 0 24px;
   font-size: 15px;
-  line-height: 1.8;
+  line-height: 1.9;
   color: var(--color-muted);
 }
 
 .card {
   background: var(--color-surface);
   border: 1px solid var(--color-line);
-  border-radius: 8px;
+  border-radius: 4px;
   padding: 20px 16px;
-  margin-bottom: 24px;
+  margin-bottom: 28px;
 }
 
 .card__title {
@@ -99,11 +190,12 @@ a {
 }
 
 .section-title {
-  margin: 40px 0 12px;
+  margin: 48px 0 14px;
   font-size: 19px;
-  line-height: 1.4;
-  padding-left: 10px;
-  border-left: 4px solid var(--color-accent);
+  line-height: 1.5;
+  padding: 2px 0 8px 12px;
+  border-left: 4px solid var(--color-brand);
+  border-bottom: 1px solid var(--color-line);
 }
 
 .text {
@@ -143,12 +235,20 @@ a {
 
 .input,
 .select {
+  min-height: 44px;
   font-size: 16px;
   padding: 8px 10px;
-  border: 1px solid var(--color-line);
-  border-radius: 6px;
+  border: 1px solid #c4c8d2;
+  border-radius: 4px;
   background: #fff;
   color: var(--color-text);
+}
+
+.input:focus,
+.select:focus,
+.button:focus-visible {
+  outline: 3px solid rgba(30, 54, 125, 0.35);
+  outline-offset: 1px;
 }
 
 .input--year {
@@ -160,26 +260,37 @@ a {
 }
 
 .button {
+  min-height: 44px;
   font-size: 15px;
-  padding: 9px 18px;
+  font-weight: 700;
+  padding: 9px 20px;
   border: none;
-  border-radius: 6px;
-  background: var(--color-accent);
+  border-radius: 4px;
+  background: var(--color-brand);
   color: #fff;
   cursor: pointer;
 }
 
+.button:hover {
+  background: var(--color-brand-2);
+}
+
 .button--ghost {
   background: var(--color-surface);
-  color: var(--color-accent);
-  border: 1px solid var(--color-accent);
+  color: var(--color-brand);
+  border: 1px solid var(--color-brand);
+}
+
+.button--ghost:hover {
+  background: var(--color-accent-soft);
 }
 
 .result {
   margin-top: 16px;
   padding: 14px 16px;
   background: var(--color-accent-soft);
-  border-radius: 6px;
+  border-left: 4px solid var(--color-brand);
+  border-radius: 4px;
 }
 
 .result:empty {
@@ -227,7 +338,7 @@ a {
 }
 
 .table th {
-  background: #f2eee6;
+  background: var(--color-head);
   font-weight: 600;
 }
 
@@ -250,9 +361,15 @@ a {
   padding: 20px 16px;
   background: var(--color-surface);
   border: 1px solid var(--color-line);
-  border-radius: 8px;
+  border-top: 4px solid var(--color-brand);
+  border-radius: 4px;
   text-decoration: none;
   color: var(--color-text);
+  transition: box-shadow 0.15s;
+}
+
+.tool-list__item a:hover {
+  box-shadow: 0 4px 14px rgba(12, 21, 49, 0.12);
 }
 
 .tool-list__name {
@@ -260,7 +377,7 @@ a {
   margin-bottom: 6px;
   font-size: 18px;
   font-weight: 700;
-  color: var(--color-accent);
+  color: var(--color-brand);
 }
 
 .tool-list__desc {
@@ -301,7 +418,7 @@ a {
   padding: 6px 0;
   font-size: 13px;
   text-align: center;
-  background: #f2eee6;
+  background: var(--color-head);
 }
 
 .cal td {
@@ -355,25 +472,37 @@ a {
   color: var(--color-sat);
 }
 
-/* フッター */
+/* フッター（記録ブログ・運営元と共通の濃紺） */
 .site-footer {
-  border-top: 1px solid var(--color-line);
-  background: var(--color-surface);
+  background: var(--color-brand);
 }
 
 .site-footer__inner {
   max-width: 960px;
   margin-inline: auto;
-  padding: 20px 16px;
+  padding: 28px 16px 32px;
 }
 
 .site-footer p {
   margin: 0;
   font-size: 13px;
-  color: var(--color-muted);
+  line-height: 1.8;
+  color: #b8bed0;
 }
 
 @media (min-width: 768px) {
+  .site-header__inner {
+    padding: 16px 16px 6px;
+  }
+
+  .site-header__logo {
+    font-size: 21px;
+  }
+
+  .main {
+    padding-top: 28px;
+  }
+
   .page-title {
     font-size: 30px;
   }
@@ -647,6 +776,7 @@ a {
 .footer-nav a,
 .site-footer p a {
   font-size: 13px;
+  color: #ffffff;
 }
 
 .info-table {
@@ -715,5 +845,379 @@ a {
   .info-table dt {
     font-size: 14px;
     line-height: 1.8;
+  }
+}
+
+/* デザイン統一（LIGHTHOUSEMOON 共通の調整） */
+.wareki-copy {
+  min-height: 32px;
+}
+
+.contact-link__button {
+  border-radius: 4px;
+  background: var(--color-brand);
+}
+
+/* 本サイトと同じ、月の黄色のマーカー線 */
+.page-title {
+  display: inline;
+  background: linear-gradient(transparent 68%, var(--color-moon) 0);
+}
+
+.page-title + * {
+  margin-top: 14px;
+}
+
+.page-title + .lead {
+  margin-top: 16px;
+}
+
+/* ===== 作り込み（トップのメインビジュアル・ツールカード・ブログへのバナー） ===== */
+
+/* トップのメインビジュアル */
+.hero {
+  background: var(--color-brand);
+  color: #ffffff;
+}
+
+.hero__inner {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr;
+  max-width: 960px;
+  margin-inline: auto;
+  padding: 28px 16px 32px;
+}
+
+.hero__eyebrow {
+  margin: 0 0 10px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--color-moon);
+}
+
+.hero__title {
+  margin: 0 0 14px;
+  font-size: 27px;
+  font-weight: 700;
+  line-height: 1.45;
+  letter-spacing: 0.04em;
+  color: #ffffff;
+}
+
+.hero__lead {
+  max-width: 36em;
+  margin: 0 0 18px;
+  font-size: 14px;
+  line-height: 1.9;
+  color: #d5d9e6;
+}
+
+.hero__points {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hero__points li {
+  padding: 5px 12px 5px 26px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06) no-repeat 10px 50% / 10px 10px
+    radial-gradient(circle, var(--color-moon) 60%, transparent 62%);
+  font-size: 13px;
+  line-height: 1.5;
+  color: #ffffff;
+}
+
+.hero__visual {
+  position: absolute;
+  top: 22px;
+  right: 14px;
+  width: 78px;
+  height: auto;
+}
+
+.main--home {
+  padding-top: 28px;
+}
+
+.home-title {
+  margin: 0 0 14px;
+  font-size: 18px;
+  line-height: 1.5;
+  color: var(--color-text);
+}
+
+.home-title::before {
+  content: "";
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 8px;
+  border-radius: 50%;
+  background: var(--color-moon);
+  box-shadow: 0 0 0 2px var(--color-brand);
+  vertical-align: 0.1em;
+}
+
+/* ツールカード */
+.tool-list__item a {
+  display: flex;
+  flex-direction: column;
+  border-top-width: 1px;
+  border-top-color: var(--color-line);
+  padding: 20px 18px 16px;
+}
+
+.tool-list__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  margin-bottom: 12px;
+  border-radius: 50%;
+  background: var(--color-brand);
+  box-shadow: inset 0 0 0 3px var(--color-brand), inset 0 0 0 5px var(--color-moon);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--color-moon);
+}
+
+.tool-list__more {
+  display: block;
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid var(--color-line);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--color-brand-2);
+}
+
+.tool-list__desc {
+  margin-bottom: 14px;
+}
+
+.tool-list__more::after {
+  content: " →";
+}
+
+.tool-list__item a:hover .tool-list__more {
+  text-decoration: underline;
+}
+
+/* ブログへのバナー（全ページのフッターの上） */
+.lab-banner {
+  max-width: 960px;
+  margin: 0 auto 40px;
+  padding: 0 16px;
+}
+
+.lab-banner__inner {
+  display: grid;
+  grid-template-columns: 56px 1fr;
+  align-items: center;
+  gap: 12px 16px;
+  padding: 18px;
+  border: 1px solid var(--color-line);
+  border-left: 4px solid var(--color-brand);
+  border-radius: 4px;
+  background: var(--color-surface);
+}
+
+/* スマホ：アイコンと見出しを横並び、説明文とボタンは全幅 */
+.lab-banner__body {
+  display: contents;
+}
+
+.lab-banner__text {
+  grid-column: 1 / -1;
+}
+
+.lab-banner__icon {
+  display: block;
+  overflow: hidden;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--color-brand);
+}
+
+/* 丸の中の灯台：絵は欠けさせず、地面の線だけが丸の右端まで届くように置く */
+.lab-banner__icon img {
+  display: block;
+  width: 79%;
+  max-width: none;
+  height: auto;
+  margin: 10.5% 0 0 6.6%;
+}
+
+.lab-banner__eyebrow {
+  margin: 0 0 2px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--color-brand);
+}
+
+.lab-banner__text {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.8;
+  color: var(--color-text);
+}
+
+.lab-banner__link {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  border-radius: 4px;
+  background: var(--color-brand);
+  font-size: 14px;
+  font-weight: 700;
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.lab-banner__link::after {
+  content: " →";
+  white-space: pre;
+}
+
+.lab-banner__link:hover {
+  background: var(--color-brand-2);
+}
+
+/* ===== 作り込み（ツールページの入力・結果・表） ===== */
+
+/* 入力カードの見出しに月の丸 */
+.card__title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.card__title::before {
+  content: "";
+  flex-shrink: 0;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--color-moon);
+  box-shadow: 0 0 0 2px var(--color-brand);
+}
+
+.card {
+  border-top: 3px solid var(--color-brand);
+}
+
+/* 結果：大きな数字を主役に */
+.result {
+  padding: 16px 18px;
+  border: 1px solid #e6e3b4;
+  border-left: 4px solid var(--color-brand);
+  background: var(--color-accent-soft);
+}
+
+.result p {
+  color: var(--color-text);
+}
+
+.result strong {
+  font-size: 24px;
+  color: var(--color-brand);
+}
+
+/* 表：見出しを濃紺、1行おきに薄い色 */
+.table th {
+  background: var(--color-brand);
+  color: #ffffff;
+}
+
+.table tbody tr:nth-child(even) td {
+  background: #f7f8fa;
+}
+
+.table tbody tr.is-current td {
+  background: var(--color-accent-soft);
+}
+
+/* 六曜カレンダーの曜日見出し */
+.cal th {
+  background: var(--color-brand);
+  color: #ffffff;
+}
+
+.cal th.is-sun {
+  color: #ffb3a8;
+}
+
+.cal th.is-sat {
+  color: #a9c6ff;
+}
+
+.cal td.is-today {
+  outline-color: var(--color-brand);
+  background: var(--color-accent-soft);
+}
+
+@media (min-width: 768px) {
+  .hero__inner {
+    grid-template-columns: 1fr 220px;
+    align-items: center;
+    gap: 32px;
+    padding: 44px 16px 48px;
+  }
+
+  .hero__title {
+    font-size: 36px;
+  }
+
+  .hero__lead {
+    font-size: 15px;
+  }
+
+  .hero__visual {
+    position: static;
+    width: 100%;
+  }
+
+  .main--home {
+    padding-top: 36px;
+  }
+
+  .lab-banner__inner {
+    grid-template-columns: 64px 1fr auto;
+    padding: 20px 24px;
+  }
+
+  .lab-banner__body {
+    display: block;
+  }
+
+  .lab-banner__icon {
+    width: 64px;
+    height: 64px;
+  }
+
+  .lab-banner__link {
+    grid-column: auto;
+    padding: 0 20px;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 767px) {
+  /* 結果が折り返したとき、コピーボタンを左端にそろえる */
+  .wareki-copy {
+    margin: 4px 0;
   }
 }
