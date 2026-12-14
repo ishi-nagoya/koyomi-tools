@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>厄年・年祝い 早見表｜家族の前厄・本厄・後厄と還暦・古希・喜寿をまとめて確認｜こよみ計算ツール</title>
+  <meta name="description" content="家族の生年月日を入れると、調べたい年の厄年（前厄・本厄・後厄）と長寿祝い（還暦・古希・喜寿・傘寿・米寿・卒寿・白寿・百寿）をまとめて表示します。生まれ年の早見表つき。数え年と満年齢の違いも分かります。">
+  <link rel="canonical" href="https://koyomi.lighthousemoon-lab.com/yakudoshi/">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script src="../assets/js/analytics.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="site-header__logo" href="../index.html"><span class="site-header__lab">LIGHTHOUSEMOON Lab</span>こよみ計算ツール</a>
+      <a class="site-header__blog" href="https://lighthousemoon-lab.com/">実験の記録ブログ</a>
+    </div>
+    <nav class="tool-nav" aria-label="ツール">
+      <ul class="tool-nav__list">
+        <li><a href="../wareki/index.html">和暦・西暦 変換</a></li>
+        <li><a href="../gakureki/index.html">入学・卒業年</a></li>
+        <li><a href="../rokuyo/index.html">六曜カレンダー</a></li>
+        <li><a href="../yakudoshi/index.html" aria-current="page">厄年・年祝い</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="main">
+    <p class="breadcrumb"><a href="../index.html">トップ</a> ＞ 厄年・年祝い 早見表</p>
+    <h1 class="page-title">厄年・年祝い 早見表（家族まとめ）</h1>
+    <p class="lead">家族の生年月日と調べたい年を選ぶと、厄年（前厄・本厄・後厄）と、還暦・古希・喜寿などの長寿祝いをまとめて表示します。入力せずに見られる<a href="#hayami">生まれ年の早見表</a>もあります。</p>
+
+    <section class="card">
+      <h2 class="card__title">家族の生年月日を選ぶ</h2>
+      <form id="form-family" novalidate>
+        <div class="gk-field">
+          <label class="gk-label" for="year">調べる年</label>
+          <select class="select" id="year"></select>
+        </div>
+        <div id="people"></div>
+        <div class="yk-actions">
+          <button class="button button--ghost" type="button" id="add">＋ 家族を追加</button>
+          <button class="button" type="submit">まとめて調べる</button>
+        </div>
+      </form>
+      <p class="note">入力した内容は、このページを開いているブラウザの中だけで使います。送信・保存はせず、URLにも入りません。ページを閉じたり読み込み直したりすると消えます。</p>
+      <noscript><p class="note">計算にはJavaScriptが必要です。下の早見表はそのままご覧いただけます。</p></noscript>
+      <p class="yk-error" id="error" role="alert" hidden></p>
+    </section>
+
+    <section class="card" id="result-area" aria-live="polite" hidden>
+      <h2 class="card__title" id="result-title"></h2>
+      <ul class="yk-list" id="result-list"></ul>
+      <div class="gk-copy">
+        <button class="button button--ghost" type="button" id="copy">結果をコピー</button>
+        <span class="gk-copy__msg" id="copy-msg"></span>
+      </div>
+      <p class="note">厄年は、元日に1歳増える数え年での一般的な年齢です。寺社や地域によって、年齢や年の区切りが違うことがあります。</p>
+    </section>
+
+    <h2 class="section-title" id="hayami">生まれ年の早見表</h2>
+    <p class="text">その年に厄年・年祝いにあたる人の生まれ年です。数え年は元日で区切っているので、1月1日から12月31日までに生まれた人が同じ行に入ります（早生まれも生まれた年で見ます）。年の見出しを押すと開きます。</p>
+    <div id="tables">
+<!-- 早見表ここから -->
+<details class="yk-year" data-year="2027" open><summary class="yk-year__title">2027年（令和9年）の早見表</summary>
+<div class="table-wrap"><table class="table yk-table"><caption class="yk-caption">男性の厄年（生まれ年）</caption><thead><tr><th>本厄の数え年</th><th>前厄</th><th>本厄</th><th>後厄</th></tr></thead><tbody>
+<tr><td>25歳</td><td>2004年<span class="yk-era">平成16年</span></td><td>2003年<span class="yk-era">平成15年</span></td><td>2002年<span class="yk-era">平成14年</span></td></tr>
+<tr><td>42歳</td><td>1987年<span class="yk-era">昭和62年</span></td><td>1986年<span class="yk-era">昭和61年</span></td><td>1985年<span class="yk-era">昭和60年</span></td></tr>
+<tr><td>61歳</td><td>1968年<span class="yk-era">昭和43年</span></td><td>1967年<span class="yk-era">昭和42年</span></td><td>1966年<span class="yk-era">昭和41年</span></td></tr></tbody></table></div>
+<div class="table-wrap"><table class="table yk-table"><caption class="yk-caption">女性の厄年（生まれ年）</caption><thead><tr><th>本厄の数え年</th><th>前厄</th><th>本厄</th><th>後厄</th></tr></thead><tbody>
+<tr><td>19歳</td><td>2010年<span class="yk-era">平成22年</span></td><td>2009年<span class="yk-era">平成21年</span></td><td>2008年<span class="yk-era">平成20年</span></td></tr>
+<tr><td>33歳</td><td>1996年<span class="yk-era">平成8年</span></td><td>1995年<span class="yk-era">平成7年</span></td><td>1994年<span class="yk-era">平成6年</span></td></tr>
+<tr><td>37歳</td><td>1992年<span class="yk-era">平成4年</span></td><td>1991年<span class="yk-era">平成3年</span></td><td>1990年<span class="yk-era">平成2年</span></td></tr>
+<tr><td>61歳</td><td>1968年<span class="yk-era">昭和43年</span></td><td>1967年<span class="yk-era">昭和42年</span></td><td>1966年<span class="yk-era">昭和41年</span></td></tr></tbody></table></div>
+<div class="table-wrap"><table class="table yk-table"><caption class="yk-caption">年祝い（生まれ年）</caption><thead><tr><th>年祝い</th><th>数え年で祝う</th><th>満年齢で祝う</th></tr></thead><tbody>
+<tr><td>還暦<span class="yk-era">満60歳・数え61歳</span></td><td>1967年<span class="yk-era">昭和42年</span></td><td>1967年<span class="yk-era">昭和42年</span></td></tr>
+<tr><td>古希<span class="yk-era">70歳</span></td><td>1958年<span class="yk-era">昭和33年</span></td><td>1957年<span class="yk-era">昭和32年</span></td></tr>
+<tr><td>喜寿<span class="yk-era">77歳</span></td><td>1951年<span class="yk-era">昭和26年</span></td><td>1950年<span class="yk-era">昭和25年</span></td></tr>
+<tr><td>傘寿<span class="yk-era">80歳</span></td><td>1948年<span class="yk-era">昭和23年</span></td><td>1947年<span class="yk-era">昭和22年</span></td></tr>
+<tr><td>米寿<span class="yk-era">88歳</span></td><td>1940年<span class="yk-era">昭和15年</span></td><td>1939年<span class="yk-era">昭和14年</span></td></tr>
+<tr><td>卒寿<span class="yk-era">90歳</span></td><td>1938年<span class="yk-era">昭和13年</span></td><td>1937年<span class="yk-era">昭和12年</span></td></tr>
+<tr><td>白寿<span class="yk-era">99歳</span></td><td>1929年<span class="yk-era">昭和4年</span></td><td>1928年<span class="yk-era">昭和3年</span></td></tr>
+<tr><td>百寿<span class="yk-era">100歳</span></td><td>1928年<span class="yk-era">昭和3年</span></td><td>1927年<span class="yk-era">昭和2年</span></td></tr></tbody></table></div></details>
+<details class="yk-year" data-year="2028"><summary class="yk-year__title">2028年（令和10年）の早見表</summary>
+<div class="table-wrap"><table class="table yk-table"><caption class="yk-caption">男性の厄年（生まれ年）</caption><thead><tr><th>本厄の数え年</th><th>前厄</th><th>本厄</th><th>後厄</th></tr></thead><tbody>
+<tr><td>25歳</td><td>2005年<span class="yk-era">平成17年</span></td><td>2004年<span class="yk-era">平成16年</span></td><td>2003年<span class="yk-era">平成15年</span></td></tr>
+<tr><td>42歳</td><td>1988年<span class="yk-era">昭和63年</span></td><td>1987年<span class="yk-era">昭和62年</span></td><td>1986年<span class="yk-era">昭和61年</span></td></tr>
+<tr><td>61歳</td><td>1969年<span class="yk-era">昭和44年</span></td><td>1968年<span class="yk-era">昭和43年</span></td><td>1967年<span class="yk-era">昭和42年</span></td></tr></tbody></table></div>
+<div class="table-wrap"><table class="table yk-table"><caption class="yk-caption">女性の厄年（生まれ年）</caption><thead><tr><th>本厄の数え年</th><th>前厄</th><th>本厄</th><th>後厄</th></tr></thead><tbody>
+<tr><td>19歳</td><td>2011年<span class="yk-era">平成23年</span></td><td>2010年<span class="yk-era">平成22年</span></td><td>2009年<span class="yk-era">平成21年</span></td></tr>
+<tr><td>33歳</td><td>1997年<span class="yk-era">平成9年</span></td><td>1996年<span class="yk-era">平成8年</span></td><td>1995年<span class="yk-era">平成7年</span></td></tr>
+<tr><td>37歳</td><td>1993年<span class="yk-era">平成5年</span></td><td>1992年<span class="yk-era">平成4年</span></td><td>1991年<span class="yk-era">平成3年</span></td></tr>
+<tr><td>61歳</td><td>1969年<span class="yk-era">昭和44年</span></td><td>1968年<span class="yk-era">昭和43年</span></td><td>1967年<span class="yk-era">昭和42年</span></td></tr></tbody></table></div>
+<div class="table-wrap"><table class="table yk-table"><caption class="yk-caption">年祝い（生まれ年）</caption><thead><tr><th>年祝い</th><th>数え年で祝う</th><th>満年齢で祝う</th></tr></thead><tbody>
+<tr><td>還暦<span class="yk-era">満60歳・数え61歳</span></td><td>1968年<span class="yk-era">昭和43年</span></td><td>1968年<span class="yk-era">昭和43年</span></td></tr>
+<tr><td>古希<span class="yk-era">70歳</span></td><td>1959年<span class="yk-era">昭和34年</span></td><td>1958年<span class="yk-era">昭和33年</span></td></tr>
+<tr><td>喜寿<span class="yk-era">77歳</span></td><td>1952年<span class="yk-era">昭和27年</span></td><td>1951年<span class="yk-era">昭和26年</span></td></tr>
+<tr><td>傘寿<span class="yk-era">80歳</span></td><td>1949年<span class="yk-era">昭和24年</span></td><td>1948年<span class="yk-era">昭和23年</span></td></tr>
+<tr><td>米寿<span class="yk-era">88歳</span></td><td>1941年<span class="yk-era">昭和16年</span></td><td>1940年<span class="yk-era">昭和15年</span></td></tr>
+<tr><td>卒寿<span class="yk-era">90歳</span></td><td>1939年<span class="yk-era">昭和14年</span></td><td>1938年<span class="yk-era">昭和13年</span></td></tr>
+<tr><td>白寿<span class="yk-era">99歳</span></td><td>1930年<span class="yk-era">昭和5年</span></td><td>1929年<span class="yk-era">昭和4年</span></td></tr>
+<tr><td>百寿<span class="yk-era">100歳</span></td><td>1929年<span class="yk-era">昭和4年</span></td><td>1928年<span class="yk-era">昭和3年</span></td></tr></tbody></table></div></details>
+<details class="yk-year" data-year="2029"><summary class="yk-year__title">2029年（令和11年）の早見表</summary>
+<div class="table-wrap"><table class="table yk-table"><caption class="yk-caption">男性の厄年（生まれ年）</caption><thead><tr><th>本厄の数え年</th><th>前厄</th><th>本厄</th><th>後厄</th></tr></thead><tbody>
+<tr><td>25歳</td><td>2006年<span class="yk-era">平成18年</span></td><td>2005年<span class="yk-era">平成17年</span></td><td>2004年<span class="yk-era">平成16年</span></td></tr>
+<tr><td>42歳</td><td>1989年<span class="yk-era">昭和64年・平成元年</span></td><td>1988年<span class="yk-era">昭和63年</span></td><td>1987年<span class="yk-era">昭和62年</span></td></tr>
+<tr><td>61歳</td><td>1970年<span class="yk-era">昭和45年</span></td><td>1969年<span class="yk-era">昭和44年</span></td><td>1968年<span class="yk-era">昭和43年</span></td></tr></tbody></table></div>
+<div class="table-wrap"><table class="table yk-table"><caption class="yk-caption">女性の厄年（生まれ年）</caption><thead><tr><th>本厄の数え年</th><th>前厄</th><th>本厄</th><th>後厄</th></tr></thead><tbody>
+<tr><td>19歳</td><td>2012年<span class="yk-era">平成24年</span></td><td>2011年<span class="yk-era">平成23年</span></td><td>2010年<span class="yk-era">平成22年</span></td></tr>
+<tr><td>33歳</td><td>1998年<span class="yk-era">平成10年</span></td><td>1997年<span class="yk-era">平成9年</span></td><td>1996年<span class="yk-era">平成8年</span></td></tr>
+<tr><td>37歳</td><td>1994年<span class="yk-era">平成6年</span></td><td>1993年<span class="yk-era">平成5年</span></td><td>1992年<span class="yk-era">平成4年</span></td></tr>
+<tr><td>61歳</td><td>1970年<span class="yk-era">昭和45年</span></td><td>1969年<span class="yk-era">昭和44年</span></td><td>1968年<span class="yk-era">昭和43年</span></td></tr></tbody></table></div>
+<div class="table-wrap"><table class="table yk-table"><caption class="yk-caption">年祝い（生まれ年）</caption><thead><tr><th>年祝い</th><th>数え年で祝う</th><th>満年齢で祝う</th></tr></thead><tbody>
+<tr><td>還暦<span class="yk-era">満60歳・数え61歳</span></td><td>1969年<span class="yk-era">昭和44年</span></td><td>1969年<span class="yk-era">昭和44年</span></td></tr>
+<tr><td>古希<span class="yk-era">70歳</span></td><td>1960年<span class="yk-era">昭和35年</span></td><td>1959年<span class="yk-era">昭和34年</span></td></tr>
+<tr><td>喜寿<span class="yk-era">77歳</span></td><td>1953年<span class="yk-era">昭和28年</span></td><td>1952年<span class="yk-era">昭和27年</span></td></tr>
+<tr><td>傘寿<span class="yk-era">80歳</span></td><td>1950年<span class="yk-era">昭和25年</span></td><td>1949年<span class="yk-era">昭和24年</span></td></tr>
+<tr><td>米寿<span class="yk-era">88歳</span></td><td>1942年<span class="yk-era">昭和17年</span></td><td>1941年<span class="yk-era">昭和16年</span></td></tr>
+<tr><td>卒寿<span class="yk-era">90歳</span></td><td>1940年<span class="yk-era">昭和15年</span></td><td>1939年<span class="yk-era">昭和14年</span></td></tr>
+<tr><td>白寿<span class="yk-era">99歳</span></td><td>1931年<span class="yk-era">昭和6年</span></td><td>1930年<span class="yk-era">昭和5年</span></td></tr>
+<tr><td>百寿<span class="yk-era">100歳</span></td><td>1930年<span class="yk-era">昭和5年</span></td><td>1929年<span class="yk-era">昭和4年</span></td></tr></tbody></table></div></details>
+<details class="yk-year" data-year="2030"><summary class="yk-year__title">2030年（令和12年）の早見表</summary>
+<div class="table-wrap"><table class="table yk-table"><caption class="yk-caption">男性の厄年（生まれ年）</caption><thead><tr><th>本厄の数え年</th><th>前厄</th><th>本厄</th><th>後厄</th></tr></thead><tbody>
+<tr><td>25歳</td><td>2007年<span class="yk-era">平成19年</span></td><td>2006年<span class="yk-era">平成18年</span></td><td>2005年<span class="yk-era">平成17年</span></td></tr>
+<tr><td>42歳</td><td>1990年<span class="yk-era">平成2年</span></td><td>1989年<span class="yk-era">昭和64年・平成元年</span></td><td>1988年<span class="yk-era">昭和63年</span></td></tr>
+<tr><td>61歳</td><td>1971年<span class="yk-era">昭和46年</span></td><td>1970年<span class="yk-era">昭和45年</span></td><td>1969年<span class="yk-era">昭和44年</span></td></tr></tbody></table></div>
+<div class="table-wrap"><table class="table yk-table"><caption class="yk-caption">女性の厄年（生まれ年）</caption><thead><tr><th>本厄の数え年</th><th>前厄</th><th>本厄</th><th>後厄</th></tr></thead><tbody>
+<tr><td>19歳</td><td>2013年<span class="yk-era">平成25年</span></td><td>2012年<span class="yk-era">平成24年</span></td><td>2011年<span class="yk-era">平成23年</span></td></tr>
+<tr><td>33歳</td><td>1999年<span class="yk-era">平成11年</span></td><td>1998年<span class="yk-era">平成10年</span></td><td>1997年<span class="yk-era">平成9年</span></td></tr>
+<tr><td>37歳</td><td>1995年<span class="yk-era">平成7年</span></td><td>1994年<span class="yk-era">平成6年</span></td><td>1993年<span class="yk-era">平成5年</span></td></tr>
+<tr><td>61歳</td><td>1971年<span class="yk-era">昭和46年</span></td><td>1970年<span class="yk-era">昭和45年</span></td><td>1969年<span class="yk-era">昭和44年</span></td></tr></tbody></table></div>
+<div class="table-wrap"><table class="table yk-table"><caption class="yk-caption">年祝い（生まれ年）</caption><thead><tr><th>年祝い</th><th>数え年で祝う</th><th>満年齢で祝う</th></tr></thead><tbody>
+<tr><td>還暦<span class="yk-era">満60歳・数え61歳</span></td><td>1970年<span class="yk-era">昭和45年</span></td><td>1970年<span class="yk-era">昭和45年</span></td></tr>
+<tr><td>古希<span class="yk-era">70歳</span></td><td>1961年<span class="yk-era">昭和36年</span></td><td>1960年<span class="yk-era">昭和35年</span></td></tr>
+<tr><td>喜寿<span class="yk-era">77歳</span></td><td>1954年<span class="yk-era">昭和29年</span></td><td>1953年<span class="yk-era">昭和28年</span></td></tr>
+<tr><td>傘寿<span class="yk-era">80歳</span></td><td>1951年<span class="yk-era">昭和26年</span></td><td>1950年<span class="yk-era">昭和25年</span></td></tr>
+<tr><td>米寿<span class="yk-era">88歳</span></td><td>1943年<span class="yk-era">昭和18年</span></td><td>1942年<span class="yk-era">昭和17年</span></td></tr>
+<tr><td>卒寿<span class="yk-era">90歳</span></td><td>1941年<span class="yk-era">昭和16年</span></td><td>1940年<span class="yk-era">昭和15年</span></td></tr>
+<tr><td>白寿<span class="yk-era">99歳</span></td><td>1932年<span class="yk-era">昭和7年</span></td><td>1931年<span class="yk-era">昭和6年</span></td></tr>
+<tr><td>百寿<span class="yk-era">100歳</span></td><td>1931年<span class="yk-era">昭和6年</span></td><td>1930年<span class="yk-era">昭和5年</span></td></tr></tbody></table></div></details>
+<details class="yk-year" data-year="2031"><summary class="yk-year__title">2031年（令和13年）の早見表</summary>
+<div class="table-wrap"><table class="table yk-table"><caption class="yk-caption">男性の厄年（生まれ年）</caption><thead><tr><th>本厄の数え年</th><th>前厄</th><th>本厄</th><th>後厄</th></tr></thead><tbody>
+<tr><td>25歳</td><td>2008年<span class="yk-era">平成20年</span></td><td>2007年<span class="yk-era">平成19年</span></td><td>2006年<span class="yk-era">平成18年</span></td></tr>
+<tr><td>42歳</td><td>1991年<span class="yk-era">平成3年</span></td><td>1990年<span class="yk-era">平成2年</span></td><td>1989年<span class="yk-era">昭和64年・平成元年</span></td></tr>
+<tr><td>61歳</td><td>1972年<span class="yk-era">昭和47年</span></td><td>1971年<span class="yk-era">昭和46年</span></td><td>1970年<span class="yk-era">昭和45年</span></td></tr></tbody></table></div>
+<div class="table-wrap"><table class="table yk-table"><caption class="yk-caption">女性の厄年（生まれ年）</caption><thead><tr><th>本厄の数え年</th><th>前厄</th><th>本厄</th><th>後厄</th></tr></thead><tbody>
+<tr><td>19歳</td><td>2014年<span class="yk-era">平成26年</span></td><td>2013年<span class="yk-era">平成25年</span></td><td>2012年<span class="yk-era">平成24年</span></td></tr>
+<tr><td>33歳</td><td>2000年<span class="yk-era">平成12年</span></td><td>1999年<span class="yk-era">平成11年</span></td><td>1998年<span class="yk-era">平成10年</span></td></tr>
+<tr><td>37歳</td><td>1996年<span class="yk-era">平成8年</span></td><td>1995年<span class="yk-era">平成7年</span></td><td>1994年<span class="yk-era">平成6年</span></td></tr>
+<tr><td>61歳</td><td>1972年<span class="yk-era">昭和47年</span></td><td>1971年<span class="yk-era">昭和46年</span></td><td>1970年<span class="yk-era">昭和45年</span></td></tr></tbody></table></div>
+<div class="table-wrap"><table class="table yk-table"><caption class="yk-caption">年祝い（生まれ年）</caption><thead><tr><th>年祝い</th><th>数え年で祝う</th><th>満年齢で祝う</th></tr></thead><tbody>
+<tr><td>還暦<span class="yk-era">満60歳・数え61歳</span></td><td>1971年<span class="yk-era">昭和46年</span></td><td>1971年<span class="yk-era">昭和46年</span></td></tr>
+<tr><td>古希<span class="yk-era">70歳</span></td><td>1962年<span class="yk-era">昭和37年</span></td><td>1961年<span class="yk-era">昭和36年</span></td></tr>
+<tr><td>喜寿<span class="yk-era">77歳</span></td><td>1955年<span class="yk-era">昭和30年</span></td><td>1954年<span class="yk-era">昭和29年</span></td></tr>
+<tr><td>傘寿<span class="yk-era">80歳</span></td><td>1952年<span class="yk-era">昭和27年</span></td><td>1951年<span class="yk-era">昭和26年</span></td></tr>
+<tr><td>米寿<span class="yk-era">88歳</span></td><td>1944年<span class="yk-era">昭和19年</span></td><td>1943年<span class="yk-era">昭和18年</span></td></tr>
+<tr><td>卒寿<span class="yk-era">90歳</span></td><td>1942年<span class="yk-era">昭和17年</span></td><td>1941年<span class="yk-era">昭和16年</span></td></tr>
+<tr><td>白寿<span class="yk-era">99歳</span></td><td>1933年<span class="yk-era">昭和8年</span></td><td>1932年<span class="yk-era">昭和7年</span></td></tr>
+<tr><td>百寿<span class="yk-era">100歳</span></td><td>1932年<span class="yk-era">昭和7年</span></td><td>1931年<span class="yk-era">昭和6年</span></td></tr></tbody></table></div></details>
+<!-- 早見表ここまで -->
+    </div>
+
+    <h2 class="section-title">数え年と満年齢の違い</h2>
+    <ul class="list">
+      <li>数え年は、生まれた年を1歳とし、元日を迎えるたびに1歳増やす数え方です。「調べる年 − 生まれ年 ＋ 1」で計算できます。</li>
+      <li>満年齢は、生まれたときを0歳とし、誕生日ごとに1歳増やす数え方です。</li>
+      <li>2月29日生まれの人の満年齢は、うるう年でない年は3月1日から1歳増えるものとして表示しています。</li>
+    </ul>
+
+    <h2 class="section-title">厄年の年齢は寺社や地域で違います</h2>
+    <ul class="list">
+      <li>このページでは、一般的とされる数え年で、男性は25歳・42歳・61歳、女性は19歳・33歳・37歳・61歳を本厄とし、その前の年を前厄、次の年を後厄としています。</li>
+      <li>女性の61歳は、厄年に含める寺社と含めない寺社があります。</li>
+      <li>満年齢で数える寺社もあります。たとえば川崎大師は、その年の満年齢で、男性25歳・42歳、女性19歳・33歳、男女とも60歳としています。</li>
+      <li>年の区切りは元日とするほか、立春（2月4日ごろ）とする寺社もあります。その場合、1月1日から立春の前日までに生まれた人は前の年の生まれとして数えるため、厄年が1年早くなります。</li>
+      <li>厄年は昔からの風習で、過ごし方に決まりはありません。行事などで正確な年を知りたいときは、その寺社の案内で確かめてください。</li>
+    </ul>
+
+    <h2 class="section-title">年祝いは数え年と満年齢のどちらで祝う？</h2>
+    <p class="text">どちらでもかまいません。もともとは数え年で祝うものでしたが、最近は満年齢で祝う人も増えています。古希から百寿までは、数え年で祝うと満年齢より1年早くなるため、このページでは両方を表示しています。</p>
+    <p class="text">還暦は、生まれ年の干支が60年で一巡して戻ってくる年のお祝いです。満60歳になる年で、数え年では61歳にあたるので、どちらで数えても同じ年になります。</p>
+
+    <h2 class="section-title">参考にした資料</h2>
+    <ul class="list">
+      <li><a href="https://miyagi-jinjacho.or.jp/oharai/jinsei.html" target="_blank" rel="noopener">宮城県神社庁「人生儀礼」</a></li>
+      <li><a href="https://kegojinja.or.jp/taizen/yakudoshi-hayamihyo/" target="_blank" rel="noopener">警固神社「厄年早見表」</a></li>
+      <li><a href="https://www.kawasakidaishi.com/yakuyoke/yakudoshi/" target="_blank" rel="noopener">川崎大師「厄年」</a></li>
+      <li><a href="https://www.nippon.com/ja/japan-data/h01872/" target="_blank" rel="noopener">nippon.com「長寿のお祝い」</a></li>
+      <li><a href="https://allabout.co.jp/gm/gc/485500/" target="_blank" rel="noopener">All About「長寿のお祝い」</a></li>
+    </ul>
+  </main>
+
+  <aside class="lab-banner" aria-label="LIGHTHOUSEMOON Lab について">
+    <div class="lab-banner__inner">
+      <span class="lab-banner__icon"><img src="../assets/img/lighthouse-white.svg" width="300" height="300" alt=""></span>
+      <div class="lab-banner__body">
+        <p class="lab-banner__eyebrow">LIGHTHOUSEMOON Lab</p>
+        <p class="lab-banner__text">こよみ計算ツールは、LIGHTHOUSEMOON Lab の実験のひとつとして作られたサイトです。作った過程や数字は、記録ブログで公開しています。</p>
+      </div>
+      <a class="lab-banner__link" href="https://lighthousemoon-lab.com/">記録ブログを読む</a>
+    </div>
+  </aside>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <ul class="footer-nav">
+        <li><a href="../about/index.html">運営者情報</a></li>
+        <li><a href="../privacy/index.html">プライバシーポリシー</a></li>
+        <li><a href="../contact/index.html">お問い合わせ</a></li>
+        <li><a href="https://lighthousemoon-lab.com/">記録ブログ（LIGHTHOUSEMOON Lab）</a></li>
+      </ul>
+      <p>こよみ計算ツール　運営：<a href="https://lighthousemoon.jp/" target="_blank" rel="noopener">LIGHTHOUSEMOON</a></p>
+    </div>
+  </footer>
+
+  <script src="../assets/js/jdn.js"></script>
+  <script src="../assets/js/wareki.js"></script>
+  <script src="../assets/js/yakudoshi.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      // 入力欄には name を付けない（万一そのまま送信されても、URLに内容が載らないようにする）
+      var K = window.Koyomi;
+      var Y = K.yakudoshi;
+      var $ = function (id) { return document.getElementById(id); };
+      var today = K.jdn.todayJst();
+      var MAX = 10;
+      var serial = 0;
+      var copyText = '';
+
+      function el(tag, className, text) {
+        var e = document.createElement(tag);
+        if (className) e.className = className;
+        if (text !== undefined) e.textContent = text;
+        return e;
+      }
+      function option(value, text) {
+        var o = el('option', '', text);
+        o.value = value;
+        return o;
+      }
+
+      // 調べる年
+      var yearSel = $('year');
+      for (var y = today.y - 5; y <= today.y + 10; y++) yearSel.appendChild(option(y, y + '年（' + Y.yearLabel(y) + '）'));
+      yearSel.value = Y.defaultYear(today);
+
+      // 早見表：選んだ年を開く。HTMLに載っていない年はその場で作る
+      function showTable() {
+        var year = Number(yearSel.value);
+        var box = $('tables');
+        var made = box.querySelector('[data-made]');
+        if (made) box.removeChild(made);
+        var hit = null;
+        Array.prototype.forEach.call(box.querySelectorAll('.yk-year'), function (d) {
+          d.open = Number(d.getAttribute('data-year')) === year;
+          if (d.open) hit = d;
+        });
+        if (!hit) {
+          box.insertAdjacentHTML('afterbegin', Y.tableHtml(year, true));
+          box.querySelector('.yk-year').setAttribute('data-made', '');
+        }
+      }
+      showTable();
+
+      // 家族の入力欄
+      function fillDays(p) {
+        var cur = p.d.value;
+        var max = K.jdn.daysInMonth(Number(p.y.value) || 2000, Number(p.m.value) || 1);
+        p.d.innerHTML = '';
+        p.d.appendChild(option('', '日'));
+        for (var i = 1; i <= max; i++) p.d.appendChild(option(i, i + '日'));
+        p.d.value = Number(cur) <= max ? cur : '';
+      }
+
+      var people = [];
+      function renumber() {
+        people.forEach(function (p, i) {
+          p.legend.textContent = (i + 1) + '人目';
+          p.remove.setAttribute('aria-label', (i + 1) + '人目を削除');
+          p.remove.hidden = people.length === 1;
+        });
+        $('add').disabled = people.length >= MAX;
+      }
+
+      function addPerson() {
+        var id = 'p' + (++serial);
+        var p = {};
+        p.box = el('fieldset', 'yk-person');
+        p.legend = el('legend', 'gk-legend');
+        p.box.appendChild(p.legend);
+
+        var nameField = el('div', 'gk-field');
+        var nameLabel = el('label', 'yk-label', '呼び名（省略できます）');
+        nameLabel.htmlFor = id + '-name';
+        p.name = el('input', 'input yk-name');
+        p.name.id = id + '-name';
+        p.name.type = 'text';
+        p.name.maxLength = 20;
+        p.name.autocomplete = 'off';
+        p.name.placeholder = '例：父';
+        nameField.appendChild(nameLabel);
+        nameField.appendChild(p.name);
+        p.box.appendChild(nameField);
+
+        var birth = el('div', 'gk-field');
+        birth.appendChild(el('span', 'yk-label', '生年月日'));
+        var row = el('div', 'gk-birth');
+        p.y = el('select', 'select gk-birth__year');
+        p.m = el('select', 'select');
+        p.d = el('select', 'select');
+        p.y.setAttribute('aria-label', '生まれた年');
+        p.m.setAttribute('aria-label', '生まれた月');
+        p.d.setAttribute('aria-label', '生まれた日');
+        p.y.appendChild(option('', '年'));
+        for (var i = today.y; i >= today.y - 115; i--) p.y.appendChild(option(i, i + '年（' + Y.yearLabel(i) + '）'));
+        p.m.appendChild(option('', '月'));
+        for (i = 1; i <= 12; i++) p.m.appendChild(option(i, i + '月'));
+        fillDays(p);
+        p.y.addEventListener('change', function () { fillDays(p); });
+        p.m.addEventListener('change', function () { fillDays(p); });
+        [p.y, p.m, p.d].forEach(function (s) { row.appendChild(s); });
+        birth.appendChild(row);
+        p.box.appendChild(birth);
+
+        var sexField = el('div', 'gk-field');
+        var sexLabel = el('label', 'yk-label', '厄年（性別で年齢が違います）');
+        sexLabel.htmlFor = id + '-sex';
+        p.sex = el('select', 'select');
+        p.sex.id = id + '-sex';
+        [['', '選んでください'], ['male', '男性の厄年'], ['female', '女性の厄年'], ['none', '厄年は調べない']].forEach(function (o) {
+          p.sex.appendChild(option(o[0], o[1]));
+        });
+        sexField.appendChild(sexLabel);
+        sexField.appendChild(p.sex);
+        p.box.appendChild(sexField);
+
+        p.remove = el('button', 'yk-remove', '削除');
+        p.remove.type = 'button';
+        p.remove.addEventListener('click', function () {
+          people.splice(people.indexOf(p), 1);
+          p.box.parentNode.removeChild(p.box);
+          renumber();
+          hideResult();
+        });
+        p.box.appendChild(p.remove);
+
+        people.push(p);
+        $('people').appendChild(p.box);
+        renumber();
+        return p;
+      }
+      addPerson();
+      addPerson();
+
+      // 入力を変えたら、前の結果を残さない
+      function hideResult() {
+        $('result-area').hidden = true;
+        $('error').hidden = true;
+        copyText = '';
+      }
+      $('form-family').addEventListener('input', hideResult);
+      $('form-family').addEventListener('change', hideResult);
+      yearSel.addEventListener('change', showTable);
+      $('add').addEventListener('click', function () {
+        if (people.length >= MAX) return;
+        hideResult();
+        addPerson().name.focus();
+      });
+
+      function fail(message, target) {
+        $('error').textContent = message;
+        $('error').hidden = false;
+        target.focus();
+      }
+
+      $('form-family').addEventListener('submit', function (e) {
+        e.preventDefault();
+        hideResult();
+        var year = Number(yearSel.value);
+        var list = [];
+        for (var i = 0; i < people.length; i++) {
+          var p = people[i];
+          var name = p.name.value.trim() || (i + 1) + '人目';
+          // 何も入れていない欄は飛ばす
+          if (!p.name.value.trim() && !p.y.value && !p.m.value && !p.d.value && !p.sex.value) continue;
+          var empty = [p.y, p.m, p.d].filter(function (s) { return !s.value; })[0];
+          if (empty) return fail(name + 'の生年月日を、年・月・日すべて選んでください。', empty);
+          if (!p.sex.value) return fail(name + 'の厄年を「男性」「女性」「調べない」から選んでください。', p.sex);
+          var birth = { y: Number(p.y.value), m: Number(p.m.value), d: Number(p.d.value) };
+          if (K.jdn.toJdn(birth.y, birth.m, birth.d) > K.jdn.toJdn(today.y, today.m, today.d)) {
+            return fail(name + 'の生年月日が今日より先の日付になっています。', p.y);
+          }
+          var r = Y.person(birth, p.sex.value, year);
+          if (!r) return fail(name + 'は' + year + '年にはまだ生まれていません。調べる年か生年月日を変えてください。', yearSel);
+          list.push({ name: name, sex: p.sex.value, result: r });
+        }
+        if (!list.length) return fail('1人以上の生年月日を選んでください。', people[0].y);
+
+        var ul = $('result-list');
+        ul.innerHTML = '';
+        list.forEach(function (x) {
+          var r = x.result;
+          var li = el('li', 'yk-item');
+          li.appendChild(el('p', 'yk-item__name', x.name));
+          li.appendChild(el('p', 'yk-item__age', r.ageText));
+          li.appendChild(el('p', 'yk-item__row' + (r.yaku ? ' is-hit' : ''), '厄年：' + Y.yakuText(r)));
+          li.appendChild(el('p', 'yk-item__row' + (r.iwai.length ? ' is-hit' : ''), '年祝い：' + Y.iwaiText(r)));
+          if (r.yaku && r.yaku.honyaku === 61 && x.sex === 'female') {
+            li.appendChild(el('p', 'note', '女性の61歳（前厄・後厄を含む）は、厄年に含めない寺社もあります。'));
+          }
+          if (r.checked && r.beforeRisshun) {
+            li.appendChild(el('p', 'note', '立春（2月4日ごろ）で年を区切る寺社では、立春より前の生まれは前の年の生まれとして数えるため、厄年が1年早くなることがあります。'));
+          }
+          ul.appendChild(li);
+        });
+        $('result-title').textContent = year + '年（' + Y.yearLabel(year) + '）の厄年・年祝い';
+        $('copy-msg').textContent = '';
+        copyText = Y.toText(list, year);
+        $('result-area').hidden = false;
+        $('result-area').scrollIntoView({ block: 'nearest' });
+      });
+
+      function fallbackCopy(text) {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.top = '-1000px';
+        document.body.appendChild(ta);
+        ta.select();
+        var ok = false;
+        try { ok = document.execCommand('copy'); } catch (err) { ok = false; }
+        document.body.removeChild(ta);
+        return ok;
+      }
+      $('copy').addEventListener('click', function () {
+        if (!copyText) return;
+        function done(ok) { $('copy-msg').textContent = ok ? 'コピーしました' : 'コピーできませんでした。結果を選択してコピーしてください。'; }
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(copyText).then(function () { done(true); }, function () { done(fallbackCopy(copyText)); });
+        } else {
+          done(fallbackCopy(copyText));
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

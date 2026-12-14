@@ -1221,3 +1221,172 @@ a:hover {
     margin: 4px 0;
   }
 }
+
+/* 厄年・年祝いページ */
+.yk-person {
+  position: relative;
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+  margin: 20px 0 0;
+  padding: 14px;
+  border: 1px solid var(--color-line);
+  border-radius: 4px;
+  background: #f7f8fa;
+}
+
+.yk-person .gk-legend {
+  float: left;
+  margin: 0;
+  color: var(--color-brand);
+}
+
+.yk-label {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 14px;
+}
+
+.yk-name {
+  width: 100%;
+  max-width: 260px;
+}
+
+.yk-remove {
+  position: absolute;
+  top: 4px;
+  right: 6px;
+  min-height: 40px;
+  padding: 4px 10px;
+  border: none;
+  background: transparent;
+  font-size: 13px;
+  color: var(--color-muted);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.yk-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.yk-error {
+  margin: 14px 0 0;
+  padding: 10px 12px;
+  border-left: 4px solid var(--color-accent);
+  background: #fbeeec;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.yk-list {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.yk-item {
+  padding: 14px 16px;
+  border: 1px solid var(--color-line);
+  border-radius: 4px;
+}
+
+.yk-item__name {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.yk-item__age {
+  margin: 0 0 8px;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--color-muted);
+}
+
+.yk-item__row {
+  margin: 4px 0 0;
+  padding: 4px 10px;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.yk-item__row.is-hit {
+  border-left: 4px solid var(--color-brand);
+  background: var(--color-accent-soft);
+  font-weight: 700;
+}
+
+.yk-year {
+  margin-bottom: 12px;
+  padding: 0 14px;
+  border: 1px solid var(--color-line);
+  border-radius: 4px;
+  background: var(--color-surface);
+}
+
+.yk-year[open] {
+  padding-bottom: 16px;
+}
+
+.yk-year__title {
+  padding: 12px 0;
+  font-family: var(--font-base);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.5;
+  cursor: pointer;
+}
+
+.yk-caption {
+  padding: 10px 0 6px;
+  font-size: 15px;
+  font-weight: 700;
+  text-align: left;
+}
+
+.yk-table {
+  table-layout: fixed;
+}
+
+.yk-table th {
+  white-space: normal;
+}
+
+.yk-era {
+  display: block;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--color-muted);
+}
+
+/* ツールが4つになったので、スマホのナビは2列、PCのカードは2列にする */
+@media (max-width: 767px) {
+  .tool-nav__list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .yk-table th,
+  .yk-table td {
+    padding: 8px 6px;
+    font-size: 14px;
+  }
+
+  .yk-table td .yk-era {
+    font-size: 11px;
+  }
+}
+
+@media (min-width: 768px) {
+  .tool-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
