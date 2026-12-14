@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>六曜カレンダー（大安・友引・仏滅）と吉日一覧｜こよみ計算ツール</title>
-  <meta name="description" content="大安・友引・仏滅などの六曜と旧暦の日付を月ごとのカレンダーで表示。大安や友引、天赦日・一粒万倍日の日を期間を決めて一覧にできるので、結婚式や引っ越しの日取り選びに使えます。1901年〜2099年に対応。">
+  <title>六曜カレンダー（大安・友引・仏滅）と今日の六曜・吉日一覧｜こよみ計算ツール</title>
+  <meta name="description" content="今日の六曜と、今月の大安・友引の日がひと目でわかる六曜カレンダー。旧暦の日付も月ごとに表示し、大安や友引、天赦日・一粒万倍日の日を期間を決めて一覧にできるので、結婚式や引っ越しの日取り選びに使えます。1901年〜2099年に対応。">
   <link rel="canonical" href="https://koyomi.lighthousemoon-lab.com/rokuyo/">
   <link rel="icon" href="../assets/img/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="icon" href="../assets/img/favicon-192.png" sizes="192x192" type="image/png">
@@ -31,14 +31,23 @@
   <main class="main">
     <p class="breadcrumb"><a href="../index.html">トップ</a> ＞ 六曜カレンダー</p>
     <h1 class="page-title">六曜カレンダー</h1>
-    <p class="lead">大安・友引・仏滅などの六曜と、旧暦の日付を月ごとに表示します。結婚式や入籍、引っ越しの日取りを決めるときは、下の「吉日を一覧で探す」で候補日をまとめて確認できます。</p>
+    <p class="lead">今日の六曜と、大安・友引・仏滅などの六曜、旧暦の日付を月ごとに表示します。結婚式や入籍、引っ越しの日取りを決めるときは、下の「吉日を一覧で探す」で候補日をまとめて確認できます。</p>
 
-    <section class="card">
+    <noscript><p class="text">今日の六曜とカレンダーの表示には、JavaScriptが必要です。</p></noscript>
+
+    <section class="card" id="today" hidden>
+      <h2 class="card__title">今日の六曜</h2>
+      <p class="rk-today__date" id="today-date"></p>
+      <p class="rk-today__name" id="today-rokuyo"></p>
+    </section>
+
+    <section class="card" id="cal-card" hidden>
       <div class="cal-nav">
         <button class="button button--ghost" type="button" id="prev" aria-label="前の月">＜ 前月</button>
         <h2 class="cal-nav__title" id="cal-title"></h2>
         <button class="button button--ghost" type="button" id="next" aria-label="次の月">翌月 ＞</button>
       </div>
+      <p class="rk-next-year"><button class="button button--ghost" type="button" id="next-year" hidden></button></p>
       <table class="cal">
         <thead>
           <tr>
@@ -49,6 +58,16 @@
       </table>
       <p class="note">各日の下段は旧暦の日付です（「11月」などは旧暦の月の初日）。大安は赤字で表示しています。<span class="rk-mark rk-mark--tensha">天赦</span>は天赦日、<span class="rk-mark">万倍</span>は一粒万倍日です。</p>
       <p class="rk-warn" id="cal-warn" hidden></p>
+    </section>
+
+    <section class="card" id="month-days" hidden>
+      <h2 class="card__title" id="month-days-title"></h2>
+      <dl class="info-table rk-days">
+        <dt>大安</dt>
+        <dd id="month-taian"></dd>
+        <dt>友引</dt>
+        <dd id="month-tomobiki"></dd>
+      </dl>
     </section>
 
     <section class="card">
@@ -152,8 +171,17 @@
       'use strict';
       var jdn = Koyomi.jdn;
       var kyureki = Koyomi.kyureki;
-      var today = jdn.todayJst();
+
+      // 「今日」は見る人の端末の日付
+      function deviceToday() {
+        var now = new Date();
+        return { y: now.getFullYear(), m: now.getMonth() + 1, d: now.getDate() };
+      }
+
+      var today = deviceToday();
       var view = { y: today.y, m: today.m };
+      if (today.y < kyureki.MIN_YEAR) view = { y: kyureki.MIN_YEAR, m: 1 };
+      if (today.y > kyureki.MAX_YEAR) view = { y: kyureki.MAX_YEAR, m: 12 };
 
       function pad(n) { return String(n).padStart(2, '0'); }
       function ymText(y, m) { return y + '-' + pad(m); }
@@ -182,6 +210,22 @@
         } catch (e) { /* file:// などで使えない場合は何もしない */ }
       }
 
+      // 今日の六曜と「来年」ボタン（対応範囲の外なら出さない）
+      function renderToday() {
+        var r = kyureki.rokuyo(today.y, today.m, today.d);
+        document.getElementById('today').hidden = !r;
+        if (r) {
+          document.getElementById('today-date').textContent = today.y + '年' + today.m + '月' + today.d + '日（' +
+            jdn.WEEKDAYS[jdn.weekday(jdn.toJdn(today.y, today.m, today.d))] + '）';
+          var name = document.getElementById('today-rokuyo');
+          name.textContent = r;
+          name.className = 'rk-today__name' + (r === '大安' ? ' is-taian' : '');
+        }
+        var button = document.getElementById('next-year');
+        button.hidden = !inRangeYm(today.y + 1, 1);
+        button.textContent = '来年（' + (today.y + 1) + '年）のカレンダーを見る';
+      }
+
       function render() {
         document.getElementById('cal-title').textContent = view.y + '年' + view.m + '月';
         var first = jdn.toJdn(view.y, view.m, 1);
@@ -190,6 +234,7 @@
         var html = '';
         var cell = 0;
         var uncertain = false;
+        var monthDays = { '大安': [], '友引': [] };
         html += '<tr>';
         for (var i = 0; i < offset; i++, cell++) html += '<td class="is-empty"></td>';
         for (var d = 1; d <= days; d++, cell++) {
@@ -198,6 +243,7 @@
           var k = kyureki.fromDate(view.y, view.m, d);
           var r = kyureki.rokuyo(view.y, view.m, d);
           if (kyureki.isUncertain(view.y, view.m, d)) uncertain = true;
+          if (monthDays[r]) monthDays[r].push('<span>' + d + '日（' + jdn.WEEKDAYS[wd] + '）</span>');
           var cls = [];
           if (wd === 0) cls.push('is-sun');
           if (wd === 6) cls.push('is-sat');
@@ -212,6 +258,9 @@
         while (cell % 7 !== 0) { html += '<td class="is-empty"></td>'; cell++; }
         html += '</tr>';
         document.getElementById('cal-body').innerHTML = html;
+        document.getElementById('month-days-title').textContent = view.y + '年' + view.m + '月の大安・友引';
+        document.getElementById('month-taian').innerHTML = monthDays['大安'].join(' ');
+        document.getElementById('month-tomobiki').innerHTML = monthDays['友引'].join(' ');
         document.getElementById('prev').disabled = view.y === kyureki.MIN_YEAR && view.m === 1;
         document.getElementById('next').disabled = view.y === kyureki.MAX_YEAR && view.m === 12;
         var warn = document.getElementById('cal-warn');
@@ -238,6 +287,16 @@
 
       document.getElementById('prev').addEventListener('click', function () { move(-1); });
       document.getElementById('next').addEventListener('click', function () { move(1); });
+      document.getElementById('next-year').addEventListener('click', function () { show(today.y + 1, 1); });
+
+      // 開いたまま日付が変わったら、ページに戻ったときに今日の表示を直す
+      document.addEventListener('visibilitychange', function () {
+        var now = deviceToday();
+        if (document.hidden || (now.y === today.y && now.m === today.m && now.d === today.d)) return;
+        today = now;
+        renderToday();
+        render();
+      });
 
       // 吉日を一覧で探す
       var startInput = document.getElementById('s-start');
@@ -322,7 +381,10 @@
         show(p[0], p[1]);
       });
 
+      renderToday();
       render();
+      document.getElementById('cal-card').hidden = false;
+      document.getElementById('month-days').hidden = false;
     })();
   </script>
 </body>

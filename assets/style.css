@@ -760,6 +760,36 @@ a:hover {
   color: var(--color-sat);
 }
 
+.rk-today__date {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.rk-today__name {
+  margin: 0;
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--color-brand);
+}
+
+.rk-today__name.is-taian {
+  color: var(--color-accent);
+}
+
+.rk-next-year {
+  margin: 0 0 12px;
+  text-align: center;
+}
+
+.rk-days span {
+  display: inline-block;
+  margin-right: 10px;
+  font-size: 15px;
+  white-space: nowrap;
+}
+
 .rk-unc {
   margin-left: 2px;
   font-size: 13px;
