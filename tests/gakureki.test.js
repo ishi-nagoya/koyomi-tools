@@ -152,3 +152,78 @@ test('toText：タブ区切りでコピーできる', () => {
   assert.equal(gakureki.toText(t.rows, 'wareki'),
     '学歴\n平成18年\t3月\t○○中学校 卒業\n平成18年\t4月\t○○高等学校 ○○科 入学\n平成21年\t3月\t○○高等学校 ○○科 卒業');
 });
+
+const fs = require('node:fs');
+const path = require('node:path');
+const hayamiPage = fs.readFileSync(path.join(__dirname, '../gakureki/index.html'), 'utf8').replace(/\r\n/g, '\n');
+
+test('何年卒：浪人・留年、学校の種類を反映する', () => {
+  const f = (o) => gakureki.sotsuText(gakureki.resume(2004, 6, 1, o).rows);
+  assert.equal(f({ course: 'univ4' }), '27卒（2027年3月卒業）');
+  assert.equal(f({ course: 'univ4', ronin: 1 }), '28卒（2028年3月卒業）');
+  assert.equal(f({ course: 'univ4', ronin: 1, delay: 2 }), '30卒（2030年3月卒業）');
+  assert.equal(f({ course: 'high', ronin: 1 }), '23卒（2023年3月卒業）');
+  assert.equal(f({ course: 'kosen' }), '25卒（2025年3月卒業）');
+  assert.equal(f({ course: 'tandai' }), '25卒（2025年3月卒業）');
+  assert.equal(f({ course: 'senmon3' }), '26卒（2026年3月卒業）');
+  assert.equal(f({ course: 'univ6' }), '29卒（2029年3月卒業）');
+  assert.equal(f({ course: 'master', delay: 1 }), '30卒（2030年3月修了）');
+  assert.equal(f({ course: 'doctor' }), '32卒（2032年3月修了）');
+});
+
+test('何年卒：4月1日と4月2日の境目、2000年代は2桁', () => {
+  const f = (y, m, d) => gakureki.sotsuText(gakureki.resume(y, m, d, { course: 'univ4' }).rows);
+  assert.equal(f(2004, 4, 1), '26卒（2026年3月卒業）');
+  assert.equal(f(2004, 4, 2), '27卒（2027年3月卒業）');
+  assert.equal(f(2005, 4, 1), '27卒（2027年3月卒業）');
+  assert.equal(gakureki.sotsu(1999), '99卒');
+  assert.equal(gakureki.sotsu(2000), '00卒');
+  assert.equal(gakureki.sotsu(2005), '05卒');
+});
+
+test('何年卒はコピーの内容に入らない', () => {
+  const text = gakureki.toText(gakureki.resume(2004, 6, 1, { course: 'univ4' }).rows, 'seireki');
+  assert.doesNotMatch(text, /\d卒/);
+});
+
+test('早見表：改元の年の和暦', () => {
+  const w = (fy, i) => gakureki.yearText(gakureki.hayamiRow(fy).years[i], 'wareki');
+  assert.equal(w(1982, 0), '平成元年'); // 1989年4月 小学校入学
+  assert.equal(w(1966, 4), '平成元年'); // 1989年3月 大学卒業
+  assert.equal(w(2000, 3), '平成31年'); // 2019年3月 高校卒業・4月 大学入学
+  assert.equal(w(1996, 4), '平成31年'); // 2019年3月 大学卒業
+  assert.equal(w(1997, 4), '令和2年');
+});
+
+test('HTMLに載せた早見表：1960〜2011年度が抜けなく並び、生成結果と一致する', () => {
+  const found = [...hayamiPage.matchAll(/<details class="yk-year" data-from="(\d+)" data-to="(\d+)"( open)?>[\s\S]*?<\/details>/g)];
+  const years = [];
+  for (const f of found) {
+    assert.equal(f[0], gakureki.hayamiHtml(Number(f[1]), Number(f[2]), Boolean(f[3])));
+    for (let y = Number(f[2]); y >= Number(f[1]); y--) years.push(y);
+  }
+  assert.deepEqual(years, Array.from({ length: 52 }, (_, i) => 2011 - i));
+});
+
+test('HTMLに載せた早見表の各行が、年度内のどの誕生日の計算結果とも一致する', () => {
+  const rows = [...hayamiPage.matchAll(/<tr><td><strong>(\d+)年度生まれ<\/strong>.*<\/tr>/g)];
+  assert.equal(rows.length, 52);
+  for (const [html, fyText] of rows) {
+    const fy = Number(fyText);
+    const cells = [...html.matchAll(/<td>(.*?)<\/td>/g)].slice(1).map((c) => c[1]);
+    const printed = cells.map((c) => Number(c.match(/(\d{4})年/)[1]));
+    const eras = cells.map((c) => c.match(/yk-era">(.*?)</)[1]);
+    for (const b of [[fy, 4, 2], [fy, 12, 31], [fy + 1, 1, 1], [fy + 1, 4, 1]]) {
+      const r = gakureki.resume(...b, { course: 'univ4', includeElementary: true, today: PAST }).rows;
+      // 小入, 小卒, 中入, 中卒, 高入, 高卒, 大入, 大卒
+      const p = printed;
+      assert.deepEqual(r.map((x) => x.year), [p[0], p[1], p[1], p[2], p[2], p[3], p[3], p[4]]);
+      const e = eras;
+      assert.deepEqual(r.map((x) => gakureki.yearText(x, 'wareki')), [e[0], e[1], e[1], e[2], e[2], e[3], e[3], e[4]]);
+      assert.ok(cells[4].startsWith('<strong>' + gakureki.sotsuText(r).split('（')[0] + '</strong>'));
+    }
+    // 境目の外側（4月1日と翌年4月2日）は別の行になる
+    assert.equal(gakureki.elementaryEntryYear(fy, 4, 1), printed[0] - 1);
+    assert.equal(gakureki.elementaryEntryYear(fy + 1, 4, 2), printed[0] + 1);
+  }
+});

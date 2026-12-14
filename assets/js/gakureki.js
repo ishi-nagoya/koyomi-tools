@@ -163,5 +163,54 @@
     return lines.join('\n');
   }
 
-  return { COURSES, isEarly, elementaryEntryYear, timeline, resume, yearText, toText };
+  /** 「27卒」の形（卒業・修了した年の西暦の下2桁） */
+  function sotsu(year) {
+    return ('0' + (year % 100)).slice(-2) + '卒';
+  }
+
+  /** 最終学歴の「27卒（2027年3月卒業）」。大学院は修了した年で数える */
+  function sotsuText(rows) {
+    const r = rows[rows.length - 1];
+    return sotsu(r.year) + '（' + r.year + '年' + r.month + '月' + r.event + '）';
+  }
+
+  /**
+   * 生まれ年度（4月2日〜翌年4月1日）ごとの入学・卒業年。浪人・留年なし、大学は4年制。
+   * 卒業（3月）と次の学校の入学（4月）は同じ年なので、years は
+   * [小学校入学, 小学校卒業・中学校入学, 中学校卒業・高校入学, 高校卒業・大学入学, 大学卒業] の5つ。
+   */
+  function hayamiRow(fiscalYear) {
+    const rows = resume(fiscalYear, 4, 2, { course: 'univ4', includeElementary: true }).rows;
+    return {
+      fiscalYear: fiscalYear,
+      wareki: wareki.fromDate(fiscalYear, 4, 2),
+      years: [rows[0], rows[2], rows[4], rows[6], rows[7]],
+      sotsu: sotsu(rows[7].year)
+    };
+  }
+
+  /** 早見表1つ分のHTML（新しい年度が上）。tools/build-gakureki.js がページに書き出す */
+  function hayamiHtml(from, to, open) {
+    const era = function (r) { return '<span class="yk-era">' + yearText(r, 'wareki') + '</span>'; };
+    const body = [];
+    for (let fy = to; fy >= from; fy--) {
+      const h = hayamiRow(fy);
+      const last = h.years[4];
+      body.push('<tr><td><strong>' + fy + '年度生まれ</strong>（' + yearText(h, 'wareki') + '度）' +
+        '<span class="yk-era">' + fy + '年4月2日〜12月31日生まれ</span>' +
+        '<span class="yk-era">早生まれ：' + (fy + 1) + '年1月1日〜4月1日生まれ</span></td>' +
+        h.years.slice(0, 4).map(function (r) { return '<td>' + r.year + '年' + era(r) + '</td>'; }).join('') +
+        '<td><strong>' + h.sotsu + '</strong><br>' + last.year + '年3月' + era(last) + '</td></tr>');
+    }
+    return '<details class="yk-year" data-from="' + from + '" data-to="' + to + '"' + (open ? ' open' : '') + '>' +
+      '<summary class="yk-year__title">' + from + '〜' + to + '年度生まれ</summary>\n' +
+      '<div class="table-wrap"><table class="table gk-hayami"><thead><tr><th>生まれた年度</th><th>小学校<br>入学</th>' +
+      '<th>小学校卒業<br>中学校入学</th><th>中学校卒業<br>高校入学</th><th>高校卒業<br>大学入学</th><th>大学卒業<br>（何年卒）</th></tr></thead><tbody>\n' +
+      body.join('\n') + '</tbody></table></div></details>';
+  }
+
+  return {
+    COURSES, isEarly, elementaryEntryYear, timeline, resume, yearText, toText,
+    sotsu, sotsuText, hayamiRow, hayamiHtml
+  };
 });

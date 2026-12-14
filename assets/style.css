@@ -1409,3 +1409,36 @@ a:hover {
     grid-template-columns: repeat(2, 1fr);
   }
 }
+
+/* 入学・卒業年ページ：生まれ年度別の早見表 */
+.gk-hayami-list {
+  margin-top: 12px;
+}
+
+.gk-hayami td:not(:first-child) {
+  white-space: nowrap;
+}
+
+/* スマホ：生まれた年度を1段目、入学・卒業の年を2段目に並べる */
+@media (max-width: 767px) {
+  .gk-hayami tr {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) minmax(0, 1.3fr);
+  }
+
+  .gk-hayami th,
+  .gk-hayami td {
+    padding: 6px 0 6px 3px;
+    font-size: 13px;
+  }
+
+  .gk-hayami th {
+    font-size: 11px;
+  }
+
+  .gk-hayami th:first-child,
+  .gk-hayami td:first-child {
+    grid-column: 1 / -1;
+    border-bottom: none;
+  }
+}
