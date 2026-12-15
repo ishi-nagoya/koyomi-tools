@@ -1541,3 +1541,130 @@ a:hover {
     white-space: normal;
   }
 }
+
+/* きょうだいの進学年表ページ */
+.kd-options {
+  display: grid;
+  gap: 6px;
+}
+
+.kd-table {
+  margin-top: 12px;
+}
+
+.kd-table td {
+  vertical-align: top;
+}
+
+.kd-year {
+  white-space: nowrap;
+  font-weight: 700;
+}
+
+.kd-year .yk-era {
+  font-weight: 400;
+}
+
+.kd-badge {
+  display: block;
+  width: fit-content;
+  margin-top: 4px;
+  padding: 1px 6px;
+  border-radius: 3px;
+  background: var(--color-brand);
+  font-size: 12px;
+  font-weight: 700;
+  color: #ffffff;
+  white-space: normal;
+}
+
+.kd-badge--now {
+  background: var(--color-moon);
+  color: var(--color-brand);
+}
+
+.kd-grade {
+  display: block;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.kd-ev {
+  display: block;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.kd-ev--entry,
+.kd-ev--grad {
+  color: var(--color-brand);
+  font-weight: 700;
+}
+
+.kd-ev--exam {
+  color: var(--color-accent);
+  font-weight: 700;
+}
+
+.kd-ev--guide {
+  color: var(--color-muted);
+}
+
+.kd-none {
+  color: var(--color-muted);
+}
+
+.table tbody tr.kd-overlap td {
+  background: var(--color-accent-soft);
+}
+
+/* スマホ：1年を1つの箱にし、子どもごとに1行ずつ並べる */
+@media (max-width: 767px) {
+  .kd-table thead {
+    display: none;
+  }
+
+  .kd-table,
+  .kd-table tbody,
+  .kd-table tr {
+    display: block;
+    width: 100%;
+  }
+
+  .kd-table tr {
+    margin-bottom: 10px;
+    border: 1px solid var(--color-line);
+    border-radius: 4px;
+  }
+
+  .kd-table td {
+    display: grid;
+    grid-template-columns: 5.5em minmax(0, 1fr);
+    gap: 8px;
+    padding: 8px 10px;
+    border: none;
+    border-top: 1px solid var(--color-line);
+  }
+
+  .kd-table td.kd-year {
+    display: block;
+    border-top: none;
+    background: #eef0f5;
+  }
+
+  .kd-table td.kd-year .yk-era {
+    display: inline;
+    margin-left: 6px;
+  }
+
+  .kd-table td:not(.kd-year)::before {
+    content: attr(data-label);
+    font-size: 13px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+  }
+
+  .table tbody tr.kd-overlap td.kd-year {
+    background: #f3eeb0;
+  }
+}
