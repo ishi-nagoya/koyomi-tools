@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>職歴の在職期間計算｜履歴書・職務経歴書の勤続年数と職歴欄｜こよみ計算ツール</title>
+  <meta name="description" content="勤務先ごとの入社・退社の年月を入れると、各社の在職期間（◯年◯か月）と合計を計算し、履歴書の職歴欄にそのまま写せる形（和暦・西暦）で表示します。在職中・転職の空白期間・重なる期間にも対応。入社月を数えるかどうかの数え方も選べます。">
+  <link rel="canonical" href="https://koyomi.lighthousemoon-lab.com/shokureki/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="こよみ計算ツール">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:title" content="職歴の在職期間計算｜履歴書・職務経歴書の勤続年数と職歴欄">
+  <meta property="og:description" content="勤務先ごとの入社・退社の年月を入れると、各社の在職期間（◯年◯か月）と合計を計算し、履歴書の職歴欄にそのまま写せる形（和暦・西暦）で表示します。在職中・転職の空白期間・重なる期間にも対応。入社月を数えるかどうかの数え方も選べます。">
+  <meta property="og:url" content="https://koyomi.lighthousemoon-lab.com/shokureki/">
+  <meta property="og:image" content="https://koyomi.lighthousemoon-lab.com/assets/img/ogp/ogp-koyomi.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="こよみ計算ツール">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../assets/img/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="../assets/img/favicon-192.png" sizes="192x192" type="image/png">
+  <link rel="apple-touch-icon" href="../assets/img/favicon-180.png">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script src="../assets/js/analytics.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="site-header__logo" href="../index.html"><span class="site-header__lab"><img class="site-header__brand" src="../assets/img/logo-lighthousemoon-white.png" width="800" height="90" alt="LIGHTHOUSEMOON"> <span class="site-header__suffix">Lab</span></span>こよみ計算ツール</a>
+      <a class="site-header__blog" href="https://lighthousemoon-lab.com/">実験の記録ブログ</a>
+    </div>
+    <nav class="tool-nav" aria-label="ツール">
+      <ul class="tool-nav__list">
+        <li><a href="../wareki/index.html">和暦・西暦 変換</a></li>
+        <li><a href="../gakureki/index.html">入学・卒業年</a></li>
+        <li><a href="../shokureki/index.html" aria-current="page">職歴の在職期間</a></li>
+        <li><a href="../rokuyo/index.html">六曜カレンダー</a></li>
+        <li><a href="../yakudoshi/index.html">厄年・年祝い</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="main">
+    <p class="breadcrumb"><a href="../index.html">トップ</a> ＞ 職歴の在職期間計算</p>
+    <h1 class="page-title">職歴の在職期間計算（履歴書・職務経歴書用）</h1>
+    <p class="lead">勤務先ごとに入社と退社の年月を入れると、各社の在職期間（◯年◯か月）と合計を計算し、履歴書の職歴欄にそのまま写せる形（和暦・西暦）で表示します。学歴欄の年は<a href="../gakureki/index.html">入学・卒業年 早見表</a>で調べられます。</p>
+
+    <section class="card">
+      <h2 class="card__title">勤務先と期間を入れる</h2>
+      <form class="gk-form" id="form-jobs" novalidate>
+        <div id="jobs"></div>
+        <div class="yk-actions sk-add">
+          <button class="button button--ghost" type="button" id="add">＋ 勤務先を追加</button>
+        </div>
+
+        <fieldset class="gk-field sk-mode">
+          <legend class="gk-legend">期間の数え方</legend>
+          <label class="gk-check"><input type="radio" name="mode" value="both" checked> 入社月と退社月の両方を数える</label>
+          <span class="sk-mode__eg">例：2020年4月入社〜2023年3月退社 ＝ 3年（36か月）</span>
+          <label class="gk-check"><input type="radio" name="mode" value="start"> 入社月だけ数える（退社月は数えない）</label>
+          <span class="sk-mode__eg">例：2020年4月入社〜2023年3月退社 ＝ 2年11か月（35か月）</span>
+        </fieldset>
+
+        <button class="button gk-submit" type="submit">計算する</button>
+      </form>
+      <p class="note">日付は使わず、年と月だけで数えます。在職中の会社は、今月までを在職期間として数えます。入力した内容は、このページを開いているブラウザの中だけで使います。送信・保存はせず、URLにも入りません。</p>
+      <noscript><p class="note">計算にはJavaScriptが必要です。</p></noscript>
+      <p class="yk-error" id="error" role="alert" hidden></p>
+    </section>
+
+    <section class="card" id="result-area" hidden>
+      <h2 class="card__title">在職期間</h2>
+      <div class="gk-tools">
+        <div class="gk-toggle" role="radiogroup" aria-label="年の書き方">
+          <label class="gk-check"><input type="radio" name="cal" value="wareki" checked> 和暦</label>
+          <label class="gk-check"><input type="radio" name="cal" value="seireki"> 西暦</label>
+        </div>
+      </div>
+      <div class="result" id="summary" aria-live="polite"></div>
+      <div class="table-wrap">
+        <table class="table sk-table">
+          <thead>
+            <tr><th>勤務先</th><th>期間</th><th>在職期間</th></tr>
+          </thead>
+          <tbody id="period-rows"></tbody>
+        </table>
+      </div>
+      <div class="gk-copy">
+        <button class="button button--ghost" type="button" id="copy-list">一覧をコピー</button>
+        <span class="gk-copy__msg" id="copy-list-msg" aria-live="polite"></span>
+      </div>
+      <p class="note">職務経歴書の「在籍期間」などに貼るときに使えます。コピーした文には、選んでいる数え方も入ります。</p>
+    </section>
+
+    <section class="card" id="resume-area" hidden>
+      <h2 class="card__title">履歴書の職歴欄</h2>
+      <div class="table-wrap">
+        <table class="table gk-table">
+          <thead>
+            <tr><th>年</th><th>月</th><th>職歴</th></tr>
+          </thead>
+          <tbody id="resume-rows"></tbody>
+        </table>
+      </div>
+      <div class="gk-copy">
+        <button class="button button--ghost" type="button" id="copy-resume">職歴欄をコピー</button>
+        <span class="gk-copy__msg" id="copy-resume-msg" aria-live="polite"></span>
+      </div>
+      <p class="note">会社名を入れなかった行は「株式会社○○」になっています。正式な会社名（「（株）」と略さず「株式会社」）に置きかえてください。コピーした内容は、年・月・職歴がタブで区切られているので、Excelの履歴書にも貼り付けられます。</p>
+    </section>
+
+    <h2 class="section-title">期間の数え方</h2>
+    <ul class="list">
+      <li>このツールは日付を使わず、<strong>年と月だけ</strong>で数えます。</li>
+      <li><strong>入社月と退社月の両方を数える</strong>（最初に選ばれている数え方）：月の初めに入社して月の終わりに退社したと考える数え方です。2020年4月入社・2023年3月退社なら、4月から3月までの36か月で「3年」です。</li>
+      <li><strong>入社月だけ数える</strong>：退社月から入社月を引いた月数です。同じ例では35か月で「2年11か月」になります。月の途中で退社した場合など、短めに書きたいときに使います。</li>
+      <li>どちらで書くか決まりはありません。応募先から数え方の指定があれば、それに合わせてください。職務経歴書の中では、どちらかにそろえます。</li>
+      <li>在職中の会社は、今月までを数えます（両方を数える場合は今月も1か月に入ります）。</li>
+      <li>入社した月に退社した場合、「入社月だけ数える」では0か月となり「1か月未満」と表示します。</li>
+    </ul>
+
+    <h2 class="section-title">重なる期間・空白期間の扱い</h2>
+    <ul class="list">
+      <li><strong>重なる期間</strong>：副業や、同じ月に退社と入社をした場合など、2つ以上の会社に在籍した月があるときは、合計ではその月を<strong>1回だけ</strong>数えます。各社の在職期間をそのまま足した月数も、あわせて表示します。</li>
+      <li><strong>空白期間</strong>：前の会社の退社月の翌月から、次の会社の入社月の前月まで、どの会社にも在籍していない月を「空白期間」として表示します。空白期間は合計に入りません。</li>
+      <li>空白期間は数え方の切り替えでは変わりません。3月に退社して4月に入社した場合は、空白期間なしです。</li>
+    </ul>
+
+    <h2 class="section-title">ご注意</h2>
+    <ul class="list">
+      <li>この計算は、履歴書や職務経歴書に書く在職期間の目安です。<strong>年金・雇用保険（失業給付）・退職金・有給休暇などの資格判定には使えません。</strong>これらは日単位の加入期間や会社の規程で決まるため、年金事務所・ハローワーク・勤務先に確かめてください。</li>
+      <li>入社・退社の年月がはっきりしないときは、雇用保険の加入記録や源泉徴収票、ねんきん定期便などで確かめてください。</li>
+    </ul>
+
+    <h2 class="section-title">履歴書の職歴欄を書くときのポイント</h2>
+    <ul class="list">
+      <li>和暦と西暦は、生年月日や学歴欄も含めて履歴書全体でどちらかにそろえます。学歴欄の年は<a href="../gakureki/index.html">入学・卒業年 早見表</a>で、和暦と西暦の変換は<a href="../wareki/index.html">和暦・西暦 変換</a>で確かめられます。</li>
+      <li>和暦の年は、入社はその月の1日、退社はその月の末日の元号で書いています。2019年4月は「平成31年4月」、5月からは「令和元年」です。1989年1月は、7日までが昭和64年、8日からが平成元年なので、入社日・退社日に合わせて直してください。</li>
+      <li>退社の理由は「一身上の都合により退社」「会社都合により退社」のように書き足すことがあります。契約期間が終わった場合は「契約期間満了により退社」と書きます。</li>
+      <li>今も勤めている会社があるときは、最後に「現在に至る」と書き、その次の行の右端に「以上」と書きます。</li>
+      <li>部署名や仕事の内容は、入社の行の下に1行で書き足すこともできます。</li>
+    </ul>
+  </main>
+
+  <aside class="lab-banner" aria-label="LIGHTHOUSEMOON Lab について">
+    <div class="lab-banner__inner">
+      <span class="lab-banner__icon"><img src="../assets/img/lighthouse-white.svg" width="300" height="300" alt=""></span>
+      <div class="lab-banner__body">
+        <p class="lab-banner__eyebrow">LIGHTHOUSEMOON Lab</p>
+        <p class="lab-banner__text">こよみ計算ツールは、LIGHTHOUSEMOON Lab の実験のひとつとして作られたサイトです。作った過程や数字は、記録ブログで公開しています。</p>
+      </div>
+      <a class="lab-banner__link" href="https://lighthousemoon-lab.com/">記録ブログを読む</a>
+    </div>
+  </aside>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <ul class="footer-nav">
+        <li><a href="../about/index.html">運営者情報</a></li>
+        <li><a href="../privacy/index.html">プライバシーポリシー</a></li>
+        <li><a href="../contact/index.html">お問い合わせ</a></li>
+        <li><a href="https://lighthousemoon-lab.com/">記録ブログ（LIGHTHOUSEMOON Lab）</a></li>
+      </ul>
+      <p>こよみ計算ツール　運営：<a href="https://lighthousemoon.jp/" target="_blank" rel="noopener">LIGHTHOUSEMOON</a></p>
+    </div>
+  </footer>
+
+  <script src="../assets/js/jdn.js"></script>
+  <script src="../assets/js/wareki.js"></script>
+  <script src="../assets/js/shokureki.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      // 会社名などの入力欄には name を付けない（万一そのまま送信されても、URLに内容が載らないようにする）
+      var K = window.Koyomi;
+      var S = K.shokureki;
+      var $ = function (id) { return document.getElementById(id); };
+      var today = K.jdn.todayJst();
+      var MAX = 10;
+      var serial = 0;
+      var jobs = [];
+      var last = null; // 直前の計算結果
+      var shown = false; // 一度計算したら、入力を変えるたびに計算し直す
+
+      function el(tag, className, text) {
+        var e = document.createElement(tag);
+        if (className) e.className = className;
+        if (text !== undefined) e.textContent = text;
+        return e;
+      }
+      function option(value, text) {
+        var o = el('option', '', text);
+        o.value = value;
+        return o;
+      }
+      function escapeHtml(s) {
+        return String(s).replace(/[&<>"]/g, function (c) {
+          return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+        });
+      }
+
+      // 年：和暦も並べて表示（改元の年は2つ）
+      function yearSelect(label) {
+        var s = el('select', 'select sk-year');
+        s.setAttribute('aria-label', label);
+        s.appendChild(option('', '年'));
+        for (var y = today.y; y >= today.y - 60; y--) {
+          var eras = K.wareki.fromYear(y).map(function (e) { return e.label.replace(/年$/, ''); });
+          s.appendChild(option(y, y + '年（' + eras.join('・') + '）'));
+        }
+        return s;
+      }
+      function monthSelect(label) {
+        var s = el('select', 'select');
+        s.setAttribute('aria-label', label);
+        s.appendChild(option('', '月'));
+        for (var m = 1; m <= 12; m++) s.appendChild(option(m, m + '月'));
+        return s;
+      }
+
+      function renumber() {
+        jobs.forEach(function (j, i) {
+          j.legend.textContent = (i + 1) + '社目';
+          j.remove.setAttribute('aria-label', (i + 1) + '社目を削除');
+          j.remove.hidden = jobs.length === 1;
+        });
+        $('add').disabled = jobs.length >= MAX;
+      }
+
+      function addJob() {
+        var id = 'j' + (++serial);
+        var j = {};
+        j.box = el('fieldset', 'yk-person sk-job');
+        j.legend = el('legend', 'gk-legend');
+        j.box.appendChild(j.legend);
+        j.remove = el('button', 'yk-remove', '削除');
+        j.remove.type = 'button';
+        j.box.appendChild(j.remove);
+
+        var nameField = el('div', 'gk-field');
+        var nameLabel = el('label', 'yk-label', '会社名（省略できます）');
+        nameLabel.htmlFor = id + '-name';
+        j.name = el('input', 'input sk-name');
+        j.name.id = id + '-name';
+        j.name.type = 'text';
+        j.name.maxLength = 40;
+        j.name.autocomplete = 'off';
+        j.name.placeholder = '例：株式会社○○';
+        nameField.appendChild(nameLabel);
+        nameField.appendChild(j.name);
+        j.box.appendChild(nameField);
+
+        var ym = el('div', 'sk-ym');
+        var start = el('div', 'gk-field');
+        start.appendChild(el('span', 'yk-label', '入社'));
+        var sRow = el('div', 'gk-birth');
+        j.sy = yearSelect('入社した年');
+        j.sm = monthSelect('入社した月');
+        sRow.appendChild(j.sy);
+        sRow.appendChild(j.sm);
+        start.appendChild(sRow);
+        ym.appendChild(start);
+
+        var end = el('div', 'gk-field');
+        end.appendChild(el('span', 'yk-label', '退社'));
+        var eRow = el('div', 'gk-birth');
+        j.ey = yearSelect('退社した年');
+        j.em = monthSelect('退社した月');
+        eRow.appendChild(j.ey);
+        eRow.appendChild(j.em);
+        end.appendChild(eRow);
+        var cur = el('label', 'gk-check sk-current');
+        j.current = el('input');
+        j.current.type = 'checkbox';
+        cur.appendChild(j.current);
+        cur.appendChild(document.createTextNode(' 在職中（今も勤めている）'));
+        end.appendChild(cur);
+        ym.appendChild(end);
+        j.box.appendChild(ym);
+
+        j.current.addEventListener('change', function () {
+          j.ey.disabled = j.em.disabled = j.current.checked;
+        });
+        [j.name, j.sy, j.sm, j.ey, j.em, j.current].forEach(function (c) {
+          c.addEventListener(c === j.name ? 'input' : 'change', function () { if (shown) calc(false); });
+        });
+        j.remove.addEventListener('click', function () {
+          jobs.splice(jobs.indexOf(j), 1);
+          $('jobs').removeChild(j.box);
+          renumber();
+          if (shown) calc(false);
+          jobs[0].sy.focus();
+        });
+
+        jobs.push(j);
+        $('jobs').appendChild(j.box);
+        renumber();
+        return j;
+      }
+
+      function num(s) { return parseInt(s.value, 10) || 0; }
+
+      function readJobs() {
+        return jobs.map(function (j) {
+          return {
+            name: j.name.value,
+            start: { y: num(j.sy), m: num(j.sm) },
+            end: j.current.checked ? null : { y: num(j.ey), m: num(j.em) },
+            current: j.current.checked
+          };
+        });
+      }
+
+      function mode() { return document.querySelector('input[name="mode"]:checked').value; }
+      function calendar() { return document.querySelector('input[name="cal"]:checked').value; }
+
+      function hideResult() {
+        $('result-area').hidden = true;
+        $('resume-area').hidden = true;
+        last = null;
+      }
+
+      function render() {
+        if (!last) return;
+        var cal = calendar();
+        var r = last;
+        var html = '<p>合計：<strong>' + S.durationText(r.total) + '</strong>（' + r.total + 'か月）</p>' +
+          '<p class="note">数え方：' + S.MODES[r.mode] + '</p>';
+        if (r.overlap > 0) {
+          html += '<p class="note">在籍が重なる月が' + r.overlap + 'か月あります。合計ではその月を1回だけ数えています（各社の期間をそのまま足すと' +
+            S.durationText(r.sum) + '）。</p>';
+        }
+        if (r.gaps.length) {
+          html += '<p class="note">空白期間：' + r.gaps.map(function (g) {
+            return S.ymText(g.from.y, g.from.m, 'start', cal) + '〜' + S.ymText(g.to.y, g.to.m, 'end', cal) + '（' + S.durationText(g.months) + '）';
+          }).join('、') + '</p>';
+        } else if (r.rows.length > 1) {
+          html += '<p class="note">空白期間はありません。</p>';
+        }
+        $('summary').innerHTML = html;
+
+        $('period-rows').innerHTML = r.rows.map(function (x) {
+          return '<tr><td>' + escapeHtml(x.name || '株式会社○○') + (x.current ? '<span class="yk-era">在職中</span>' : '') + '</td>' +
+            '<td>' + S.periodText(x, cal).replace('〜', '〜<wbr>') + '</td><td>' + S.durationText(x.months) + '</td></tr>';
+        }).join('') + '<tr class="is-current"><td><strong>合計</strong></td><td>' +
+          (r.overlap > 0 ? '重なる月は1回だけ' : '') + '</td><td><strong>' + S.durationText(r.total) + '</strong></td></tr>';
+
+        $('resume-rows').innerHTML = S.resumeRows(r, cal).map(function (l) {
+          var right = l.text === '以上' ? ' class="sk-ijo"' : '';
+          return '<tr><td>' + l.year + '</td><td>' + l.month + '</td><td' + right + '>' + escapeHtml(l.text) + '</td></tr>';
+        }).join('');
+        $('copy-list-msg').textContent = '';
+        $('copy-resume-msg').textContent = '';
+      }
+
+      function calc(showError) {
+        var r = S.summarize(readJobs(), { mode: mode(), today: today });
+        var err = $('error');
+        if (r.errors.length) {
+          hideResult();
+          if (showError) {
+            err.textContent = r.errors.map(function (e) { return (e.index + 1) + '社目：' + e.message; }).join(' ');
+            err.hidden = false;
+          } else {
+            err.hidden = true;
+          }
+          return;
+        }
+        err.hidden = true;
+        last = r;
+        render();
+        $('result-area').hidden = false;
+        $('resume-area').hidden = false;
+        shown = true;
+      }
+
+      $('add').addEventListener('click', function () {
+        var j = addJob();
+        j.name.focus();
+      });
+      Array.prototype.forEach.call(document.querySelectorAll('input[name="mode"]'), function (r) {
+        r.addEventListener('change', function () { if (shown) calc(false); });
+      });
+      Array.prototype.forEach.call(document.querySelectorAll('input[name="cal"]'), function (r) {
+        r.addEventListener('change', render);
+      });
+      $('form-jobs').addEventListener('submit', function (e) {
+        e.preventDefault();
+        calc(true);
+        if (!$('result-area').hidden) $('result-area').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+
+      function fallbackCopy(text) {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.top = '-1000px';
+        document.body.appendChild(ta);
+        ta.select();
+        var ok = false;
+        try { ok = document.execCommand('copy'); } catch (err) { ok = false; }
+        document.body.removeChild(ta);
+        return ok;
+      }
+      function copy(text, msg) {
+        function done(ok) { msg.textContent = ok ? 'コピーしました' : 'コピーできませんでした。表を選択してコピーしてください。'; }
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(fallbackCopy(text)); });
+        } else {
+          done(fallbackCopy(text));
+        }
+      }
+      $('copy-list').addEventListener('click', function () {
+        if (last) copy(S.listText(last, calendar()), $('copy-list-msg'));
+      });
+      $('copy-resume').addEventListener('click', function () {
+        if (last) copy(S.resumeText(last, calendar()), $('copy-resume-msg'));
+      });
+
+      addJob();
+      addJob();
+    })();
+  </script>
+</body>
+</html>

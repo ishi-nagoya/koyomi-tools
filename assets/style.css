@@ -1472,3 +1472,72 @@ a:hover {
     border-bottom: none;
   }
 }
+
+/* 職歴の在職期間ページ */
+.sk-add {
+  margin-top: 0;
+}
+
+.sk-name {
+  width: 100%;
+  max-width: 420px;
+}
+
+.sk-ym {
+  display: grid;
+  gap: 14px;
+}
+
+.sk-year {
+  max-width: 100%;
+}
+
+.sk-current {
+  margin-top: 8px;
+}
+
+.sk-mode {
+  display: grid;
+  gap: 4px;
+}
+
+.sk-mode__eg {
+  margin: 0 0 6px 24px;
+  font-size: 13px;
+  color: var(--color-muted);
+}
+
+.sk-table td:nth-child(n+2) {
+  white-space: nowrap;
+}
+
+.sk-table td:last-child {
+  text-align: right;
+}
+
+.gk-table td.sk-ijo {
+  text-align: right;
+}
+
+@media (min-width: 768px) {
+  .sk-ym {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ツールが5つになったので、スマホのナビの最後の1つは横いっぱいに */
+@media (max-width: 767px) {
+  .tool-nav__list li:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+
+  .sk-table th,
+  .sk-table td {
+    padding: 8px 6px;
+    font-size: 14px;
+  }
+
+  .sk-table td:nth-child(2) {
+    white-space: normal;
+  }
+}
