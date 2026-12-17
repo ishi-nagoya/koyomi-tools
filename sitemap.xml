@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://koyomi.lighthousemoon-lab.com/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-18</lastmod>
   </url>
   <url>
     <loc>https://koyomi.lighthousemoon-lab.com/wareki/</loc>
@@ -22,7 +22,11 @@
   </url>
   <url>
     <loc>https://koyomi.lighthousemoon-lab.com/rokuyo/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://koyomi.lighthousemoon-lab.com/akachan/</loc>
+    <lastmod>2026-12-18</lastmod>
   </url>
   <url>
     <loc>https://koyomi.lighthousemoon-lab.com/yakudoshi/</loc>

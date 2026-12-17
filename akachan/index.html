@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>赤ちゃんの行事日カレンダー｜お七夜・お宮参り・お食い初め・初節句の日にちと六曜｜こよみ計算ツール</title>
+  <meta name="description" content="赤ちゃんの生年月日（出産予定日でも可）を入れると、お七夜・お宮参り・お食い初め（百日祝い）・ハーフバースデー・初節句・初誕生の日にちを、曜日と六曜つきで一覧にします。生まれた日を1日目と数えるか、お宮参りの男女の日数、初節句を翌年に回すかを切り替えられます。">
+  <link rel="canonical" href="https://koyomi.lighthousemoon-lab.com/akachan/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="こよみ計算ツール">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:title" content="赤ちゃんの行事日カレンダー｜お七夜・お宮参り・お食い初め・初節句の日にちと六曜">
+  <meta property="og:description" content="赤ちゃんの生年月日（出産予定日でも可）を入れると、お七夜・お宮参り・お食い初め（百日祝い）・ハーフバースデー・初節句・初誕生の日にちを、曜日と六曜つきで一覧にします。生まれた日を1日目と数えるか、お宮参りの男女の日数、初節句を翌年に回すかを切り替えられます。">
+  <meta property="og:url" content="https://koyomi.lighthousemoon-lab.com/akachan/">
+  <meta property="og:image" content="https://koyomi.lighthousemoon-lab.com/assets/img/ogp/ogp-akachan.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="赤ちゃんの行事日カレンダー｜こよみ計算ツール">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../assets/img/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="../assets/img/favicon-192.png" sizes="192x192" type="image/png">
+  <link rel="apple-touch-icon" href="../assets/img/favicon-180.png">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script src="../assets/js/analytics.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="site-header__logo" href="../index.html"><span class="site-header__lab"><img class="site-header__brand" src="../assets/img/logo-lighthousemoon-white.png" width="800" height="90" alt="LIGHTHOUSEMOON"> <span class="site-header__suffix">Lab</span></span>こよみ計算ツール</a>
+      <a class="site-header__blog" href="https://lighthousemoon-lab.com/">実験の記録ブログ</a>
+    </div>
+    <nav class="tool-nav" aria-label="ツール">
+      <ul class="tool-nav__list">
+        <li><a href="../wareki/index.html">和暦・西暦 変換</a></li>
+        <li><a href="../gakureki/index.html">入学・卒業年</a></li>
+        <li><a href="../kyodai/index.html">きょうだい進学年表</a></li>
+        <li><a href="../shokureki/index.html">職歴の在職期間</a></li>
+        <li><a href="../rokuyo/index.html">六曜カレンダー</a></li>
+        <li><a href="../akachan/index.html" aria-current="page">赤ちゃんの行事日</a></li>
+        <li><a href="../yakudoshi/index.html">厄年・年祝い</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="main">
+    <p class="breadcrumb"><a href="../index.html">トップ</a> ＞ 赤ちゃんの行事日カレンダー</p>
+    <h1 class="page-title">赤ちゃんの行事日カレンダー</h1>
+    <p class="lead">赤ちゃんの生年月日を入れると、お七夜・お宮参り・お食い初め（百日祝い）・ハーフバースデー・初節句・初誕生の日にちを、曜日と六曜つきで一覧にします。出産予定日で入れれば、前もって予定を立てる目安になります。数え方は地域や家庭によって違うため、下の「数え方」で切り替えられます。</p>
+
+    <section class="card">
+      <h2 class="card__title">生年月日を選ぶ</h2>
+      <form class="gk-form" id="form-baby" novalidate>
+        <fieldset class="gk-field">
+          <legend class="gk-legend">赤ちゃんの生年月日（出産予定日でも可）</legend>
+          <div class="gk-birth">
+            <select class="select gk-birth__year" id="birth-y" aria-label="年"></select>
+            <select class="select" id="birth-m" aria-label="月"></select>
+            <select class="select" id="birth-d" aria-label="日"></select>
+          </div>
+        </fieldset>
+        <fieldset class="gk-field">
+          <legend class="gk-legend">性別（お宮参りと初節句に使います）</legend>
+          <div class="ak-choices">
+            <label class="gk-check"><input type="radio" name="sex" value="unknown" checked> 両方表示</label>
+            <label class="gk-check"><input type="radio" name="sex" value="boy"> 男の子</label>
+            <label class="gk-check"><input type="radio" name="sex" value="girl"> 女の子</label>
+          </div>
+        </fieldset>
+        <fieldset class="gk-field">
+          <legend class="gk-legend">数え方</legend>
+          <div class="ak-options">
+            <label class="yk-label" for="count">日数の数え方（お七夜・お宮参り・お食い初め）</label>
+            <select class="select gk-wide" id="count">
+              <option value="birth" selected>生まれた日を1日目とする</option>
+              <option value="next">生まれた日の翌日を1日目とする</option>
+            </select>
+            <label class="yk-label" for="miya">お宮参りの日数</label>
+            <select class="select gk-wide" id="miya">
+              <option value="31-32" selected>男の子31日目・女の子32日目</option>
+              <option value="30-31">男の子30日目・女の子31日目</option>
+              <option value="31-33">男の子31日目・女の子33日目</option>
+            </select>
+            <label class="yk-label" for="sekku">初節句が生まれてすぐのとき</label>
+            <select class="select gk-wide" id="sekku">
+              <option value="0" selected>翌年に回さない（最初の節句）</option>
+              <option value="1">生まれて1か月未満なら翌年にする</option>
+              <option value="2">生まれて2か月未満なら翌年にする</option>
+              <option value="3">生まれて3か月未満なら翌年にする</option>
+            </select>
+          </div>
+        </fieldset>
+        <button class="button gk-submit" type="submit">行事日を出す</button>
+      </form>
+      <p class="note">入力した内容は、このページを開いているブラウザの中だけで使います。送信・保存はせず、URLにも入りません。</p>
+      <noscript><p class="note">行事日の計算にはJavaScriptが必要です。</p></noscript>
+      <p class="yk-error" id="error" role="alert" hidden></p>
+    </section>
+
+    <section class="card" id="result-area" hidden>
+      <h2 class="card__title" id="result-title">行事日の一覧</h2>
+      <ol class="yk-list" id="events"></ol>
+      <div class="gk-copy">
+        <button class="button button--ghost" type="button" id="copy">一覧をコピー</button>
+        <span class="gk-copy__msg" id="copy-msg" aria-live="polite"></span>
+      </div>
+      <p class="note">日にちはどれも目安です。実際には、家族の都合や天候に合わせて前後の土日などにずらすことも多くあります。六曜は、それぞれの月の<a href="../rokuyo/index.html">六曜カレンダー</a>で前後の日と見比べられます。</p>
+    </section>
+
+    <h2 class="section-title">それぞれの行事</h2>
+    <ul class="list">
+      <li><strong>お七夜（おしちや）</strong>：生まれて7日目のお祝い。赤ちゃんの名前を書いた命名書を飾ることが多い日です。</li>
+      <li><strong>お宮参り</strong>：生まれて1か月ごろに、神社にお参りする行事。男の子は31日目、女の子は32日目とする地域が多いとされますが、日数は地域によって違います。</li>
+      <li><strong>お食い初め（百日祝い）</strong>：生まれて100日目ごろに、一生食べ物に困らないようにと願って、食事をする真似をする行事。110日目や120日目に行う地域もあります。</li>
+      <li><strong>ハーフバースデー</strong>：生まれて6か月の日のお祝い。比較的新しい習慣です。</li>
+      <li><strong>初節句</strong>：生まれて初めて迎える節句。女の子は3月3日（桃の節句）、男の子は5月5日（端午の節句）です。</li>
+      <li><strong>初誕生</strong>：1歳の誕生日のお祝い。一升餅（いっしょうもち）を背負わせる風習がある地域もあります。</li>
+    </ul>
+
+    <h2 class="section-title">数え方の違い</h2>
+    <ul class="list">
+      <li><strong>生まれた日を1日目と数えるか</strong>：昔ながらの数え方では、生まれた日を1日目とします（このページの初めの設定）。生まれた日の翌日を1日目とする数え方もあり、その場合はどの行事も1日後になります。</li>
+      <li><strong>お宮参りの日数</strong>：男の子31日目・女の子32日目とするほか、男の子30日目・女の子31日目、女の子33日目とする地域もあります。神社や地域の慣習に合わせて選んでください。</li>
+      <li><strong>初節句を翌年に回すか</strong>：生まれてすぐに節句が来るときは、翌年に初節句を祝うことも多くあります。何か月までを翌年に回すかは家庭によって違います。節句の当日やその後に生まれた場合は、翌年の節句を初節句としています。</li>
+      <li><strong>ハーフバースデーと初誕生</strong>：6か月後・1年後の同じ日です。その月に同じ日がないとき（8月31日生まれの6か月後など）は、その月の末日にしています。2月29日生まれの初誕生は、2月28日にしています。</li>
+    </ul>
+
+    <h2 class="section-title">ご注意</h2>
+    <ul class="list">
+      <li>ここに出す日にちは、慣習にもとづく<strong>目安</strong>です。決まった日に行わなければならないものではありません。</li>
+      <li>六曜は、旧暦から計算したものです（<a href="../rokuyo/index.html">六曜カレンダー</a>と同じ計算）。対応しているのは2099年までです。</li>
+      <li>お宮参りの日取りや受付は、神社によって違います。お参りする神社の案内も確かめてください。</li>
+    </ul>
+  </main>
+
+  <aside class="lab-banner" aria-label="LIGHTHOUSEMOON Lab について">
+    <div class="lab-banner__inner">
+      <span class="lab-banner__icon"><img src="../assets/img/lighthouse-white.svg" width="300" height="300" alt=""></span>
+      <div class="lab-banner__body">
+        <p class="lab-banner__eyebrow">LIGHTHOUSEMOON Lab</p>
+        <p class="lab-banner__text">こよみ計算ツールは、LIGHTHOUSEMOON Lab の実験のひとつとして作られたサイトです。作った過程や数字は、記録ブログで公開しています。</p>
+      </div>
+      <a class="lab-banner__link" href="https://lighthousemoon-lab.com/">記録ブログを読む</a>
+    </div>
+  </aside>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <ul class="footer-nav">
+        <li><a href="../about/index.html">運営者情報</a></li>
+        <li><a href="../privacy/index.html">プライバシーポリシー</a></li>
+        <li><a href="../contact/index.html">お問い合わせ</a></li>
+        <li><a href="https://lighthousemoon-lab.com/">記録ブログ（LIGHTHOUSEMOON Lab）</a></li>
+      </ul>
+      <p>こよみ計算ツール　運営：<a href="https://lighthousemoon.jp/" target="_blank" rel="noopener">LIGHTHOUSEMOON</a></p>
+    </div>
+  </footer>
+
+  <script src="../assets/js/jdn.js"></script>
+  <script src="../assets/js/kyureki.js"></script>
+  <script src="../assets/js/akachan.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      // 入力欄には name を付けない（万一そのまま送信されても、URLに内容が載らないようにする）
+      var K = window.Koyomi;
+      var A = K.akachan;
+      var $ = function (id) { return document.getElementById(id); };
+      var now = new Date();
+      var thisYear = now.getFullYear();
+      var last = null; // { birth, list }
+
+      function option(value, text) {
+        var o = document.createElement('option');
+        o.value = value;
+        o.textContent = text;
+        return o;
+      }
+      function escapeHtml(s) {
+        return String(s).replace(/[&<>"]/g, function (c) {
+          return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+        });
+      }
+      function pad(n) { return String(n).padStart(2, '0'); }
+
+      // 年は今年の翌年（出産予定日）から6年前まで。計算できる範囲（〜2098年）に収める
+      $('birth-y').appendChild(option('', '年'));
+      for (var y = Math.min(thisYear + 1, K.kyureki.MAX_YEAR - 1); y >= Math.max(thisYear - 6, K.kyureki.MIN_YEAR); y--) {
+        $('birth-y').appendChild(option(y, y + '年'));
+      }
+      $('birth-m').appendChild(option('', '月'));
+      for (var m = 1; m <= 12; m++) $('birth-m').appendChild(option(m, m + '月'));
+
+      function fillDays() {
+        var cur = $('birth-d').value;
+        var max = K.jdn.daysInMonth(Number($('birth-y').value) || 2000, Number($('birth-m').value) || 1);
+        $('birth-d').innerHTML = '';
+        $('birth-d').appendChild(option('', '日'));
+        for (var i = 1; i <= max; i++) $('birth-d').appendChild(option(i, i + '日'));
+        $('birth-d').value = Number(cur) <= max ? cur : '';
+      }
+      fillDays();
+      $('birth-y').addEventListener('change', fillDays);
+      $('birth-m').addEventListener('change', fillDays);
+
+      function readOptions() {
+        var sex = document.querySelector('input[name="sex"]:checked');
+        return {
+          sex: sex ? sex.value : 'unknown',
+          count: $('count').value,
+          miya: $('miya').value,
+          sekkuDelay: Number($('sekku').value)
+        };
+      }
+
+      function show() {
+        var birth = { y: Number($('birth-y').value), m: Number($('birth-m').value), d: Number($('birth-d').value) };
+        var error = $('error');
+        if (!birth.y || !birth.m || !birth.d) {
+          error.textContent = '生年月日（または出産予定日）の年・月・日を選んでください。';
+          error.hidden = false;
+          return false;
+        }
+        error.hidden = true;
+        var list = A.events(birth, readOptions());
+        last = { birth: birth, list: list };
+        $('result-title').textContent = birth.y + '年' + birth.m + '月' + birth.d + '日生まれの行事日';
+        $('events').innerHTML = list.map(function (e) {
+          return '<li class="yk-item">' +
+            '<p class="yk-item__name">' + escapeHtml(e.label) + '</p>' +
+            '<p class="ak-date">' + e.y + '年' + e.m + '月' + e.d + '日（' + e.weekday + '）' +
+            (e.rokuyo ? '<span class="ak-rokuyo' + (e.rokuyo === '大安' ? ' is-taian' : '') + '">' + e.rokuyo + '</span>' : '') + '</p>' +
+            '<p class="yk-item__age">' + escapeHtml(e.basis) + (e.note ? '。' + escapeHtml(e.note) : '') +
+            (e.rokuyo ? ' <a href="../rokuyo/index.html?ym=' + e.y + '-' + pad(e.m) + '">この月の六曜を見る</a>' : '') + '</p>' +
+            '</li>';
+        }).join('');
+        $('copy-msg').textContent = '';
+        $('result-area').hidden = false;
+        return true;
+      }
+
+      $('form-baby').addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (show()) $('result-area').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+      // 一覧を出したあとは、数え方などを変えるとすぐ反映する
+      ['count', 'miya', 'sekku'].forEach(function (id) {
+        $(id).addEventListener('change', function () { if (last) show(); });
+      });
+      Array.prototype.forEach.call(document.querySelectorAll('input[name="sex"]'), function (r) {
+        r.addEventListener('change', function () { if (last) show(); });
+      });
+
+      $('copy').addEventListener('click', function () {
+        if (!last) return;
+        var text = A.toText(last.birth, last.list);
+        var msg = $('copy-msg');
+        function done(ok) { msg.textContent = ok ? 'コピーしました' : 'コピーできませんでした'; }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(false); });
+        } else {
+          var t = document.createElement('textarea');
+          t.value = text;
+          document.body.appendChild(t);
+          t.select();
+          var ok = false;
+          try { ok = document.execCommand('copy'); } catch (err) { ok = false; }
+          document.body.removeChild(t);
+          done(ok);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

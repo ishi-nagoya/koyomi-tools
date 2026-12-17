@@ -1668,3 +1668,45 @@ a:hover {
     background: #f3eeb0;
   }
 }
+
+/* 赤ちゃんの行事日ページ */
+.ak-choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+}
+
+.ak-options {
+  display: grid;
+  gap: 6px;
+}
+
+.ak-options .yk-label {
+  margin-top: 8px;
+}
+
+.ak-date {
+  margin: 2px 0 6px;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.6;
+  color: var(--color-brand);
+}
+
+.ak-rokuyo {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 0 8px;
+  border: 1px solid var(--color-line);
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.7;
+  color: var(--color-text);
+  vertical-align: 0.1em;
+}
+
+.ak-rokuyo.is-taian {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
