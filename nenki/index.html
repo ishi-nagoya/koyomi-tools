@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>年忌法要の早見｜命日から四十九日・一周忌・三回忌などの日にちと六曜｜こよみ計算ツール</title>
+  <meta name="description" content="命日を入れると、初七日から四十九日・百か日までの忌日と、一周忌・三回忌・七回忌から三十三回忌までの年忌法要の日にちを、曜日と六曜つきで一覧にします。命日の前日から数える地域の数え方や、二十五回忌を行う場合にも切り替えられます。">
+  <link rel="canonical" href="https://koyomi.lighthousemoon-lab.com/nenki/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="こよみ計算ツール">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:title" content="年忌法要の早見｜命日から四十九日・一周忌・三回忌などの日にちと六曜">
+  <meta property="og:description" content="命日を入れると、初七日から四十九日・百か日までの忌日と、一周忌・三回忌・七回忌から三十三回忌までの年忌法要の日にちを、曜日と六曜つきで一覧にします。命日の前日から数える地域の数え方や、二十五回忌を行う場合にも切り替えられます。">
+  <meta property="og:url" content="https://koyomi.lighthousemoon-lab.com/nenki/">
+  <meta property="og:image" content="https://koyomi.lighthousemoon-lab.com/assets/img/ogp/ogp-nenki.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="年忌法要の早見｜こよみ計算ツール">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../assets/img/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="../assets/img/favicon-192.png" sizes="192x192" type="image/png">
+  <link rel="apple-touch-icon" href="../assets/img/favicon-180.png">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script src="../assets/js/analytics.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="site-header__logo" href="../index.html"><span class="site-header__lab"><img class="site-header__brand" src="../assets/img/logo-lighthousemoon-white.png" width="800" height="90" alt="LIGHTHOUSEMOON"> <span class="site-header__suffix">Lab</span></span>こよみ計算ツール</a>
+      <a class="site-header__blog" href="https://lighthousemoon-lab.com/">実験の記録ブログ</a>
+    </div>
+    <nav class="tool-nav" aria-label="ツール">
+      <ul class="tool-nav__list">
+        <li><a href="../wareki/index.html">和暦・西暦 変換</a></li>
+        <li><a href="../gakureki/index.html">入学・卒業年</a></li>
+        <li><a href="../kyodai/index.html">きょうだい進学年表</a></li>
+        <li><a href="../shokureki/index.html">職歴の在職期間</a></li>
+        <li><a href="../rokuyo/index.html">六曜カレンダー</a></li>
+        <li><a href="../akachan/index.html">赤ちゃんの行事日</a></li>
+        <li><a href="../yakudoshi/index.html">厄年・年祝い</a></li>
+        <li><a href="../nenki/index.html" aria-current="page">年忌法要</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="main">
+    <p class="breadcrumb"><a href="../index.html">トップ</a> ＞ 年忌法要の早見</p>
+    <h1 class="page-title">年忌法要の早見</h1>
+    <p class="lead">命日を入れると、初七日から四十九日・百か日までの忌日と、一周忌・三回忌から三十三回忌までの年忌法要の日にちを、曜日と六曜つきで一覧にします。数え方は宗派や地域によって違うため、ここに出す日にちは目安です。</p>
+
+    <section class="card">
+      <h2 class="card__title">命日を選ぶ</h2>
+      <form class="gk-form" id="form-nenki" novalidate>
+        <fieldset class="gk-field">
+          <legend class="gk-legend">命日（亡くなった日）</legend>
+          <div class="gk-birth">
+            <select class="select gk-birth__year" id="death-y" aria-label="年"></select>
+            <select class="select" id="death-m" aria-label="月"></select>
+            <select class="select" id="death-d" aria-label="日"></select>
+          </div>
+        </fieldset>
+        <fieldset class="gk-field">
+          <legend class="gk-legend">数え方</legend>
+          <div class="ak-options">
+            <label class="yk-label" for="count">忌日の数え方（初七日〜百か日）</label>
+            <select class="select gk-wide" id="count">
+              <option value="death" selected>命日を1日目とする</option>
+              <option value="eve">命日の前日を1日目とする</option>
+            </select>
+            <label class="yk-label" for="set">二十三回忌から二十七回忌のあたり</label>
+            <select class="select gk-wide" id="set">
+              <option value="23-27" selected>二十三回忌と二十七回忌</option>
+              <option value="25">二十五回忌（二十三・二十七回忌は出さない）</option>
+              <option value="all">三つとも出す</option>
+            </select>
+            <label class="gk-check"><input type="checkbox" id="fifty"> 五十回忌も出す</label>
+          </div>
+        </fieldset>
+        <button class="button gk-submit" type="submit">日にちを出す</button>
+      </form>
+      <p class="note">入力した内容は、このページを開いているブラウザの中だけで使います。送信・保存はせず、URLにも入りません。</p>
+      <noscript><p class="note">日にちの計算にはJavaScriptが必要です。</p></noscript>
+      <p class="yk-error" id="error" role="alert" hidden></p>
+    </section>
+
+    <section class="card" id="result-area" hidden>
+      <h2 class="card__title" id="result-title">法要の日にち</h2>
+      <div class="gk-tools">
+        <div class="gk-toggle" role="radiogroup" aria-label="年の書き方">
+          <label class="gk-check"><input type="radio" name="cal" value="seireki" checked> 西暦</label>
+          <label class="gk-check"><input type="radio" name="cal" value="wareki"> 和暦</label>
+        </div>
+      </div>
+      <div class="result" id="summary" aria-live="polite"></div>
+      <div class="table-wrap">
+        <table class="table nk-table">
+          <caption class="yk-caption">忌日（亡くなってから百か日まで）</caption>
+          <thead><tr><th>法要</th><th>日にち</th><th>六曜</th></tr></thead>
+          <tbody id="rows-kijitsu"></tbody>
+        </table>
+      </div>
+      <div class="table-wrap">
+        <table class="table nk-table">
+          <caption class="yk-caption">年忌法要</caption>
+          <thead><tr><th>法要</th><th>日にち</th><th>六曜</th></tr></thead>
+          <tbody id="rows-nenki"></tbody>
+        </table>
+      </div>
+      <div class="gk-copy">
+        <button class="button button--ghost" type="button" id="copy">一覧をコピー</button>
+        <span class="gk-copy__msg" id="copy-msg" aria-live="polite"></span>
+      </div>
+      <p class="note">日にちはどれも目安です。法要は、命日やその日より前の、集まりやすい土日に営むことも多くあります。日取りは、お寺や親族と相談して決めてください。六曜は<a href="../rokuyo/index.html">六曜カレンダー</a>で前後の日と見比べられます。</p>
+    </section>
+
+    <h2 class="section-title">回忌の数え方</h2>
+    <ul class="list">
+      <li><strong>一周忌</strong>は、亡くなってから満1年の祥月命日（亡くなった月日と同じ日）です。</li>
+      <li><strong>三回忌</strong>からは、亡くなった年を「1回目」と数えます。そのため三回忌は満2年、七回忌は満6年、十三回忌は満12年、三十三回忌は満32年の祥月命日になります。「◯回忌」の数から1を引いた年数と覚えると分かりやすいです。</li>
+      <li>2月29日が命日のときは、うるう年でない年は2月28日にしています。3月1日とする考え方もあります。</li>
+    </ul>
+
+    <h2 class="section-title">忌日（四十九日など）の数え方</h2>
+    <ul class="list">
+      <li>初七日から四十九日までは、亡くなってから7日ごとに営む忌日です。四十九日（七七日）は「満中陰」とも呼ばれ、忌明けの節目とされます。百か日は100日目です。</li>
+      <li>多くの地域では<strong>命日を1日目</strong>として数えます（このページの初めの設定）。例えば12月18日が命日なら、初七日は12月24日です。</li>
+      <li>関西などでは、<strong>命日の前日を1日目</strong>として数える（逮夜に営む）ところもあります。その場合、どの忌日も1日前になります。</li>
+      <li>初七日は、葬儀の日に一緒に営む（繰り上げ・繰り込み）ことも多くあります。四十九日が3か月にわたるときに日を早める習わしがある地域もあります。</li>
+    </ul>
+
+    <h2 class="section-title">宗派や地域による違い</h2>
+    <ul class="list">
+      <li>三十三回忌で年忌を締めくくる（弔い上げ）ことが多いですが、五十回忌まで営む場合もあります。</li>
+      <li>二十三回忌と二十七回忌を営まず、そのかわりに<strong>二十五回忌</strong>を営むところもあります。「二十三回忌から二十七回忌のあたり」で切り替えられます。</li>
+      <li>どの法要を営むか、いつ営むかは、宗派やお寺、地域、家ごとの考え方によって違います。迷うときは、お付き合いのあるお寺に相談してください。</li>
+    </ul>
+
+    <h2 class="section-title">ご注意</h2>
+    <ul class="list">
+      <li>ここに出す日にちは、一般的な数え方にもとづく<strong>目安</strong>です。決まった日に営まなければならないものではありません。</li>
+      <li>六曜は、旧暦から計算したものです（<a href="../rokuyo/index.html">六曜カレンダー</a>と同じ計算）。対応しているのは2099年までで、それより後の日は六曜を表示しません。</li>
+      <li>和暦は、令和が続いたものとして表示しています。</li>
+    </ul>
+  </main>
+
+  <aside class="lab-banner" aria-label="LIGHTHOUSEMOON Lab について">
+    <div class="lab-banner__inner">
+      <span class="lab-banner__icon"><img src="../assets/img/lighthouse-white.svg" width="300" height="300" alt=""></span>
+      <div class="lab-banner__body">
+        <p class="lab-banner__eyebrow">LIGHTHOUSEMOON Lab</p>
+        <p class="lab-banner__text">こよみ計算ツールは、LIGHTHOUSEMOON Lab の実験のひとつとして作られたサイトです。作った過程や数字は、記録ブログで公開しています。</p>
+      </div>
+      <a class="lab-banner__link" href="https://lighthousemoon-lab.com/">記録ブログを読む</a>
+    </div>
+  </aside>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <ul class="footer-nav">
+        <li><a href="../about/index.html">運営者情報</a></li>
+        <li><a href="../privacy/index.html">プライバシーポリシー</a></li>
+        <li><a href="../contact/index.html">お問い合わせ</a></li>
+        <li><a href="https://lighthousemoon-lab.com/">記録ブログ（LIGHTHOUSEMOON Lab）</a></li>
+      </ul>
+      <p>こよみ計算ツール　運営：<a href="https://lighthousemoon.jp/" target="_blank" rel="noopener">LIGHTHOUSEMOON</a></p>
+    </div>
+  </footer>
+
+  <script src="../assets/js/jdn.js"></script>
+  <script src="../assets/js/wareki.js"></script>
+  <script src="../assets/js/kyureki.js"></script>
+  <script src="../assets/js/nenki.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      // 入力欄には name を付けない（万一そのまま送信されても、URLに内容が載らないようにする）
+      var K = window.Koyomi;
+      var N = K.nenki;
+      var $ = function (id) { return document.getElementById(id); };
+      var today = K.jdn.todayJst();
+      var todayJdn = K.jdn.toJdn(today.y, today.m, today.d);
+      var last = null; // { death, list }
+      var active = false; // 一度出したあとは、入力を変えるたびに出し直す
+
+      function option(value, text) {
+        var o = document.createElement('option');
+        o.value = value;
+        o.textContent = text;
+        return o;
+      }
+      function escapeHtml(s) {
+        return String(s).replace(/[&<>"]/g, function (c) {
+          return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+        });
+      }
+
+      // 年：今年から60年前まで（和暦も並べる）
+      $('death-y').appendChild(option('', '年'));
+      for (var y = today.y; y >= Math.max(today.y - 60, K.kyureki.MIN_YEAR); y--) {
+        var eras = K.wareki.fromYear(y).map(function (e) { return e.label.replace(/年$/, ''); });
+        $('death-y').appendChild(option(y, y + '年（' + eras.join('・') + '）'));
+      }
+      $('death-m').appendChild(option('', '月'));
+      for (var m = 1; m <= 12; m++) $('death-m').appendChild(option(m, m + '月'));
+
+      function fillDays() {
+        var cur = $('death-d').value;
+        var max = K.jdn.daysInMonth(Number($('death-y').value) || 2000, Number($('death-m').value) || 1);
+        $('death-d').innerHTML = '';
+        $('death-d').appendChild(option('', '日'));
+        for (var i = 1; i <= max; i++) $('death-d').appendChild(option(i, i + '日'));
+        $('death-d').value = Number(cur) <= max ? cur : '';
+      }
+      fillDays();
+      $('death-y').addEventListener('change', fillDays);
+      $('death-m').addEventListener('change', fillDays);
+
+      function calendar() { return document.querySelector('input[name="cal"]:checked').value; }
+
+      function readOptions() {
+        return { count: $('count').value, set: $('set').value, fifty: $('fifty').checked, today: today };
+      }
+
+      function rowsHtml(list, nextItem, cal) {
+        return list.map(function (e) {
+          var cls = e === nextItem ? ' class="is-current"' : (e.past ? ' class="nk-past"' : '');
+          var date = N.dateText(e, cal) +
+            '<span class="yk-era">' + (cal === 'wareki' ? e.y + '年' : e.wareki) + '</span>';
+          return '<tr' + cls + '><td><strong>' + escapeHtml(e.label) + '</strong>' +
+            (e === nextItem ? '<span class="kd-badge">次の法要</span>' : '') +
+            (e.past ? '<span class="nk-mark">過ぎた日</span>' : '') +
+            '<span class="yk-era">' + escapeHtml(e.basis) + (e.note ? '。' + escapeHtml(e.note) : '') + '</span></td>' +
+            '<td>' + date + '</td><td>' + (e.rokuyo || '―') + '</td></tr>';
+        }).join('');
+      }
+
+      function render() {
+        if (!last) return;
+        var cal = calendar();
+        var list = last.list;
+        var nx = N.next(list);
+        var w = K.wareki.fromDate(last.death.y, last.death.m, last.death.d);
+        $('result-title').textContent = '命日 ' + (cal === 'wareki' && w ? w.label : last.death.y + '年' + last.death.m + '月' + last.death.d + '日') + ' の法要';
+        if (nx) {
+          var days = nx.jdn - todayJdn;
+          $('summary').innerHTML = '<p>次の法要：<strong>' + escapeHtml(nx.label) + '</strong></p>' +
+            '<p>' + N.dateText(nx, cal) + (nx.rokuyo ? '　' + nx.rokuyo : '') + '（' + (days === 0 ? '今日' : 'あと' + days + '日') + '）</p>';
+        } else {
+          $('summary').innerHTML = '<p>ここに出している法要の日にちは、すべて過ぎています。</p>';
+        }
+        $('rows-kijitsu').innerHTML = rowsHtml(list.filter(function (e) { return e.group === 'kijitsu'; }), nx, cal);
+        $('rows-nenki').innerHTML = rowsHtml(list.filter(function (e) { return e.group === 'nenki'; }), nx, cal);
+        $('copy-msg').textContent = '';
+      }
+
+      function show(showError) {
+        var death = { y: Number($('death-y').value), m: Number($('death-m').value), d: Number($('death-d').value) };
+        var error = $('error');
+        if (!death.y || !death.m || !death.d) {
+          // 選んでいる途中は、前の結果を消すだけにする
+          error.textContent = '命日の年・月・日を選んでください。';
+          error.hidden = !showError;
+          $('result-area').hidden = true;
+          last = null;
+          return false;
+        }
+        if (K.jdn.toJdn(death.y, death.m, death.d) > todayJdn) {
+          error.textContent = '命日が今日より後の日になっています。';
+          error.hidden = false;
+          $('result-area').hidden = true;
+          last = null;
+          return false;
+        }
+        error.hidden = true;
+        last = { death: death, list: N.schedule(death, readOptions()) };
+        render();
+        $('result-area').hidden = false;
+        active = true;
+        return true;
+      }
+
+      $('form-nenki').addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (show(true)) $('result-area').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+      // 一覧を出したあとは、日付や数え方を変えるとすぐ反映する
+      ['death-y', 'death-m', 'death-d', 'count', 'set', 'fifty'].forEach(function (id) {
+        $(id).addEventListener('change', function () { if (active) show(false); });
+      });
+      Array.prototype.forEach.call(document.querySelectorAll('input[name="cal"]'), function (r) {
+        r.addEventListener('change', render);
+      });
+
+      function fallbackCopy(text) {
+        var t = document.createElement('textarea');
+        t.value = text;
+        t.setAttribute('readonly', '');
+        t.style.position = 'fixed';
+        t.style.top = '-1000px';
+        document.body.appendChild(t);
+        t.select();
+        var ok = false;
+        try { ok = document.execCommand('copy'); } catch (err) { ok = false; }
+        document.body.removeChild(t);
+        return ok;
+      }
+      $('copy').addEventListener('click', function () {
+        if (!last) return;
+        var text = N.toText(last.death, last.list, calendar());
+        var msg = $('copy-msg');
+        function done(ok) { msg.textContent = ok ? 'コピーしました' : 'コピーできませんでした。表を選択してコピーしてください。'; }
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(fallbackCopy(text)); });
+        } else {
+          done(fallbackCopy(text));
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
